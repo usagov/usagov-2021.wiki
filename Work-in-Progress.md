@@ -1,0 +1,3 @@
+As we brainstorm what to include in this wiki, we are organizing thoughts and collecting existing notes in [a folder within our WebOpsTeam Drive](https://drive.google.com/drive/u/2/folders/1SI7nyTNw6poBSSx_L6CoFs8KLP0MBk3g).
+
+The team's decision to create a wiki was an outcome of our Retrospective Meeting. The notes from that meeting are in [this Google Doc](https://docs.google.com/document/d/11k7JQnKFaUgUTsuQDFkbTHm54SFWRvXAMsz1IWFM1I8/edit#heading=h.z6f3zbg1jhcr)
