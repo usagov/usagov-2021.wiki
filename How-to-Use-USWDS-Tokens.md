@@ -31,7 +31,7 @@ $theme-focus-color: 'cyan-50v';
 [Design Tokens](https://designsystem.digital.gov/design-tokens/)
 
 ### Utility Mixin
-Add several USWDS styles within a class, so HTML does not need so many utility classes.
+Add several USWDS styles within a class, so HTML does not need so many utility classes. The HTML below gets the same styles as the Utility Class example.
 ```
 .example {
   @include u-border-top(2px, 'red');
@@ -46,7 +46,7 @@ Add several USWDS styles within a class, so HTML does not need so many utility c
 </div>
 ```
 ### Token Function
-Use tokens within styles that USWDS does not have Mixins for.
+Use tokens within styles that USWDS does not have Mixins for. This example creates a gradient using USWDS `color()` values.
 ```
 .example {
   background: linear-gradient(90deg, color('cyan-30v') 0%, color('magenta-20') 100%);
