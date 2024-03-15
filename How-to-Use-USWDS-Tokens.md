@@ -1,8 +1,8 @@
-## 4 Ways to Use Tokens
-
 The US Web Design System provides a comprehensive selection of [Design Tokens](https://designsystem.digital.gov/design-tokens/) and 4 ways to access the values that they represent.
 
 These options enable us to maintain consistency by referring to a single-source-of-truth for reusing values.
+
+## The 4 Ways to Use Tokens
 
 **Option** | Utility Classes | Theme Variables | Utility Mixins | Token Functions
 -- | -- | -- | -- | --
