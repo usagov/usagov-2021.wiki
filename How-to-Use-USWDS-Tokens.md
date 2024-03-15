@@ -1,4 +1,6 @@
-The US Web Design System provides a comprehensive selection of [Design Tokens](https://designsystem.digital.gov/design-tokens/) and a variety of ways to use them.
+## 4 Ways to Use Tokens
+
+The US Web Design System provides a comprehensive selection of [Design Tokens](https://designsystem.digital.gov/design-tokens/) and 4 ways to access the values that they represent.
 
 These options enable us to maintain consistency by referring to a single-source-of-truth for reusing values.
 
