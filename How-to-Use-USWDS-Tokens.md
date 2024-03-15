@@ -18,7 +18,7 @@ These options enable us to maintain consistency by referring to a single-source-
 ### Utility Class
 Quick styling of HTML without adding new CSS.
 ```
-<div class="border-top-2px bg-white text-base-darkest margin-bottom-3">
+<div class="border-top-2px border-red bg-white text-base-darkest margin-bottom-3">
   Example
 </div>
 ```
