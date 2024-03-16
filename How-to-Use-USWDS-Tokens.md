@@ -52,3 +52,29 @@ Use tokens within styles that USWDS does not have Mixins for. This example creat
   background: linear-gradient(90deg, color('cyan-30v') 0%, color('magenta-20') 100%);
 }
 ```
+
+
+## Create Our Own Tokens
+We can create our own tokens in _uswds-theme.scss like this:
+```
+$color-manual-values: (
+  'coffee': #c0ffee,
+)
+```
+
+USWDS will produce all the utility classes, mixins and functions for us.
+```
+<div class="bg-coffee">
+  Example
+</div>
+```
+```
+.mixin-example {
+  @include u-bg('coffee');
+}
+```
+```
+.function-example {
+  background: color('coffee');
+}
+```
