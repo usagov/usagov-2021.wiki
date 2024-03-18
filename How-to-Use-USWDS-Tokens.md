@@ -43,7 +43,7 @@ Use tokens within styles that USWDS does not have Mixins for. This example creat
   background: linear-gradient(90deg, color('cyan-30v') 0%, color('magenta-20') 100%);
 }
 ```
-Each category of tokens uses a different function for obtaining values. There are 4 functions referenced [here](https://designsystem.digital.gov/design-tokens/#using-design-tokens#using-design-tokens).
+Each category of tokens uses a different function for obtaining values. There are 4 functions (color, units, size, and family) referenced [here](https://designsystem.digital.gov/design-tokens/#using-design-tokens#using-design-tokens).
 
 
 ## Comparison Chart
