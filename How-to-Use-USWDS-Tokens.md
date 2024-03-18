@@ -1,20 +1,8 @@
 The US Web Design System provides a comprehensive selection of [Design Tokens](https://designsystem.digital.gov/design-tokens/) and 4 ways to access the values that they represent.
 
-These options enable us to maintain consistency by referring to a single-source-of-truth for reusing values.
 
 ## The 4 Ways to Use Tokens
 
-**Option** | Utility Classes | Theme Variables | Utility Mixins | Token Functions
--- | -- | -- | -- | --
-**Where to use** | HTML | _uswds-theme.scss | SCSS | SCSS
-**What it does** | Apply styles | Change USWDS | Copy styles | Copy token values
-**Example** | .bg-white | $theme-color-info: "red” | u-bg('white') | color('red')
-**Best for** | Small style tweaks | Site-wide changes | Many styles with 1 class | When there’s no mixin
-
-**Note:** I believe we need to add `@use "uswds-core" as *;` at the top of our scss files to use USWDS Mixins and Functions.
-
-
-## Examples in Context
 ### Utility Class
 Quick styling of HTML without adding new CSS.
 ```
@@ -78,3 +66,16 @@ USWDS will produce all the utility classes, mixins and functions for us.
   background: color('coffee');
 }
 ```
+
+
+## Comparison Chart
+
+**Option** | Utility Classes | Theme Variables | Utility Mixins | Token Functions
+-- | -- | -- | -- | --
+**Where to use** | HTML | _uswds-theme.scss | SCSS | SCSS
+**What it does** | Apply styles | Change USWDS | Copy styles | Copy token values
+**Example** | .bg-white | $theme-color-info: "red” | u-bg('white') | color('red')
+**Best for** | Small style tweaks | Site-wide changes | Many styles with 1 class | When there’s no mixin
+
+**Note:** I believe we need to add `@use "uswds-core" as *;` at the top of our scss files to use USWDS Mixins and Functions.
+
