@@ -16,7 +16,6 @@ Modify the USWDS defaults.
 ```
 $theme-focus-color: 'cyan-50v';
 ```
-[Design Tokens](https://designsystem.digital.gov/design-tokens/)
 
 ### Utility Mixin
 Add several USWDS styles within a class, so HTML does not need so many utility classes. The HTML below gets the same styles as the Utility Class example.
