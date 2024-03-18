@@ -6,7 +6,7 @@ The US Web Design System provides a comprehensive selection of [Design Tokens](h
 ### Utility Class
 Quick styling of HTML without adding new CSS.
 ```
-<div class="border-top-2px border-red bg-white text-base-darkest margin-bottom-3">
+<div class="border-top-2px border-red bg-white text-base-darkest margin-bottom-3 desktop:padding-x-4">
   Example
 </div>
 ```
@@ -16,6 +16,7 @@ Modify the USWDS defaults.
 ```
 $theme-focus-color: 'cyan-50v';
 ```
+[List of available USWDS Theme Variables](https://designsystem.digital.gov/documentation/settings/#general-settings)
 
 ### Utility Mixin
 Add several USWDS styles within a class, so HTML does not need so many utility classes. The HTML below gets the same styles as the Utility Class example.
@@ -25,6 +26,9 @@ Add several USWDS styles within a class, so HTML does not need so many utility c
   @include u-bg('white');
   @include u-text('base-darkest');
   @include u-margin-bottom(3);
+  @include at-media("desktop") {
+    @include u-padding-x(4);
+  }
 }
 ```
 ```
@@ -39,6 +43,7 @@ Use tokens within styles that USWDS does not have Mixins for. This example creat
   background: linear-gradient(90deg, color('cyan-30v') 0%, color('magenta-20') 100%);
 }
 ```
+Each category of tokens uses a different function for obtaining values. There are 4 functions referenced [here](https://designsystem.digital.gov/design-tokens/#using-design-tokens#using-design-tokens).
 
 
 ## Comparison Chart
