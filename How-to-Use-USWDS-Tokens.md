@@ -42,6 +42,18 @@ Use tokens within styles that USWDS does not have Mixins for. This example creat
 ```
 
 
+## Comparison Chart
+
+**Option** | Utility Classes | Theme Variables | Utility Mixins | Token Functions
+-- | -- | -- | -- | --
+**Where to use** | HTML | _uswds-theme.scss | SCSS | SCSS
+**What it does** | Apply styles | Change USWDS | Copy styles | Copy token values
+**Example** | .bg-white | $theme-color-info: "red” | u-bg('white') | color('red')
+**Best for** | Small style tweaks | Site-wide changes | Many styles with 1 class | When there’s no mixin
+
+**Note:** I believe we need to add `@use "uswds-core" as *;` at the top of our scss files to use USWDS Mixins and Functions.
+
+
 ## Create Our Own Tokens
 We can create our own tokens in _uswds-theme.scss like this:
 ```
@@ -66,16 +78,4 @@ USWDS will produce all the utility classes, mixins and functions for us.
   background: color('coffee');
 }
 ```
-
-
-## Comparison Chart
-
-**Option** | Utility Classes | Theme Variables | Utility Mixins | Token Functions
--- | -- | -- | -- | --
-**Where to use** | HTML | _uswds-theme.scss | SCSS | SCSS
-**What it does** | Apply styles | Change USWDS | Copy styles | Copy token values
-**Example** | .bg-white | $theme-color-info: "red” | u-bg('white') | color('red')
-**Best for** | Small style tweaks | Site-wide changes | Many styles with 1 class | When there’s no mixin
-
-**Note:** I believe we need to add `@use "uswds-core" as *;` at the top of our scss files to use USWDS Mixins and Functions.
 
