@@ -64,7 +64,7 @@ $color-manual-values: (
 USWDS will produce all the utility classes, mixins and functions for us.
 ```
 <div class="bg-coffee">
-  Example
+  Utility Class Example
 </div>
 ```
 ```
