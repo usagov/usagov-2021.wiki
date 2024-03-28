@@ -86,13 +86,13 @@ USWDS will produce all the utility classes, mixins and functions for us.
 ## Some Tokens We Use
 ### Mixins
 * Font Weights: 
-* @include u-text('semibold'); 
-* equivalent would be font-weight: 600;
-* options we use are { normal, medium, semibold, bold }
+ * @include u-text('semibold'); 
+  * equivalent would be font-weight: 600;
+  * options we use are { normal, medium, semibold, bold }
 
 * Font Family
-* @include u-font-family('sans');
-* equivalent would be font-family: "Source Sans Pro Web", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
-* @include u-font-family('serif');
-* equivalent would be font-family: "Merriweather Web", Georgia, Cambria, "Times New Roman", Times, serif;
+ * @include u-font-family('sans');
+  * equivalent would be font-family: "Source Sans Pro Web", "Helvetica Neue", Helvetica, Roboto, Arial, sans-serif;
+ * @include u-font-family('serif');
+  * equivalent would be font-family: "Merriweather Web", Georgia, Cambria, "Times New Roman", Times, serif;
 
