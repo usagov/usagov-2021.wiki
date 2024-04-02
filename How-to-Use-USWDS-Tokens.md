@@ -13,10 +13,13 @@ Quick styling of HTML without adding new CSS.
 
 ### Theme Variable
 Modify the USWDS defaults.
+
 ```
 $theme-focus-color: 'cyan-50v';
 ```
 [List of available USWDS Theme Variables](https://designsystem.digital.gov/documentation/settings/#general-settings)
+
+These are added within _uswds-theme.scss which is processed before the design system is compiled.
 
 ### Utility Mixin
 Add several USWDS styles within a class, so HTML does not need so many utility classes. The HTML below gets the same styles as the Utility Class example.
