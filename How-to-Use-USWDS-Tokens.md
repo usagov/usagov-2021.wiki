@@ -43,19 +43,19 @@ Use tokens within styles that USWDS does not have Mixins for. This example creat
   background: linear-gradient(90deg, color('cyan-30v') 0%, color('magenta-20') 100%);
 }
 ```
-Each category of tokens uses a different function for obtaining values. There are 4 functions (color, units, size, and family) referenced [here](https://designsystem.digital.gov/design-tokens/#using-design-tokens#using-design-tokens).
+Each category of tokens uses a different function for obtaining values. Four such functions (color, units, size, and family) are referenced [here](https://designsystem.digital.gov/design-tokens/#using-design-tokens#using-design-tokens). Other functions may be found in the "using-X-tokens" section of their respective documentation pages.
 
 
 ## Comparison Chart
 
-**Option** | Utility Classes | Theme Variables | Utility Mixins | Token Functions
--- | -- | -- | -- | --
-**Where to use** | HTML | _uswds-theme.scss | SCSS | SCSS
-**What it does** | Apply styles | Change USWDS | Copy styles | Copy token values
-**Example** | .bg-white | $theme-color-info: "red” | u-bg('white') | color('red')
-**Best for** | Small style tweaks | Site-wide changes | Many styles with 1 class | When there’s no mixin
+**Option**       | Utility Classes    | Theme Variables          | Utility Mixins           | Token Functions
+---------------- | ------------------ | ------------------------ | ------------------------ | ----------------
+**Where to use** | HTML               | _uswds-theme.scss        | SCSS                     | SCSS
+**What it does** | Apply styles       | Change USWDS             | Copy styles              | Copy token values
+**Example**      | .bg-white          | $theme-color-info: "red” | u-bg('white')            | color('red')
+**Best for**     | Small style tweaks | Site-wide changes        | Many styles with 1 class | When there’s no mixin
 
-**Note:** I believe we need to add `@use "uswds-core" as *;` at the top of our scss files to use USWDS Mixins and Functions.
+**Note:** We need to add `@use "uswds-core" as *;` at the top of a scss file to use USWDS Mixins and Functions in the file.
 
 
 ## Create Our Own Tokens
@@ -65,6 +65,7 @@ $color-manual-values: (
   'coffee': #c0ffee,
 )
 ```
+Reference: https://designsystem.digital.gov/utilities/color/#manual-values
 
 USWDS will produce all the utility classes, mixins and functions for us.
 ```
@@ -82,6 +83,11 @@ USWDS will produce all the utility classes, mixins and functions for us.
   background: color('coffee');
 }
 ```
+
+## USWDS Color Tool
+If you have a hex color and want to find out which USWDS color it is (or is most similar to), paste the hex color into this tool:
+
+https://civicactions.github.io/uswds-color-tool/
 
 ## Some Tokens We Use
 ### Mixins
