@@ -1,8 +1,8 @@
-# Styles
+# Entry Point
 
 The entry file for the styles to be compiled is `styles.scss` which goes through 3 steps
 
-## Step 1. USWDS Settings
+# Step 1. USWDS Settings
 
 The file is `_uswds-theme.scss`
 
@@ -19,13 +19,13 @@ Here is a list of all the available settings and their variables:
 
 [https://designsystem.digital.gov/documentation/settings/#general-settings](https://designsystem.digital.gov/documentation/settings/#general-settings)
 
-## Step 2. USWDS
+# Step 2. USWDS
 
 This is not a file in our code. It refers to the USWDS node module.
 
 At this step, the design systems gets compiled with our specified settings.
 
-## Step 3. USAGov Styles
+# Step 3. USAGov Styles
 
 The file is `_uswds-theme-custom-styles.scss`
 
@@ -39,7 +39,7 @@ We should organize each logical component or category into manageable scss files
 
 All of our styles fall into one of these 3 categories:
 
-### USWDS Overrides
+## USWDS Overrides
 
 Styles that **effect normal USWDS markup**
 
@@ -47,13 +47,13 @@ Styles that **effect normal USWDS markup**
 - These overrides generally take away the ability to create the original version of that USWDS component/utility.
 - Avoid this unless it is necessary for something like accessibility.
 
-### USWDS Variations
+## USWDS Variations
 
 Styles that **effect USWDS markup** when extra class is used
 
 - Consider using existing utility classes instead of writing new CSS if possible
 
-### Non-USWDS
+## Non-USWDS
 
 Styles that are **unrelated to USWDS**
 
