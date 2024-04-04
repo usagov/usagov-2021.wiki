@@ -59,5 +59,5 @@ Styles that are **unrelated to USWDS**
 
 - Think of these as “USAGov Components”
 - Consider setting variables at the top of each component’s scss file for values that are reused within the component
-- Try to [use USWDS Tokens](../How-to-Use-USWDS-Tokens) for consistency
+- Try to [use USWDS Tokens](How-to-Use-USWDS-Tokens) for consistency
 
