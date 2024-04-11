@@ -61,31 +61,21 @@ Each category of tokens uses a different function for obtaining values. Four suc
 **Note:** We need to add `@use "uswds-core" as *;` at the top of a scss file to use USWDS Mixins and Functions in the file.
 
 
-## Create Our Own Tokens
-We can create our own tokens in _uswds-theme.scss like this:
+## Create Custom Utility Classes
+We can create utility classes that use custom values, so this:
 ```
-$color-manual-values: (
+$background-color-manual-values: (
   'coffee': #c0ffee,
 )
 ```
-Reference: https://designsystem.digital.gov/utilities/color/#manual-values
-
-USWDS will produce all the utility classes, mixins and functions for us.
+produces a utility class like this:
 ```
 <div class="bg-coffee">
   Utility Class Example
 </div>
 ```
-```
-.mixin-example {
-  @include u-bg('coffee');
-}
-```
-```
-.function-example {
-  background: color('coffee');
-}
-```
+Reference: https://designsystem.digital.gov/utilities/color/#manual-values
+
 
 ## USWDS Color Tool
 If you have a hex color and want to find out which USWDS color it is (or is most similar to), paste the hex color into this tool:
