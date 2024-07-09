@@ -1,3 +1,0 @@
-## About this section
-
-## Contents
