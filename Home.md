@@ -5,6 +5,6 @@ It is a [work in progress](https://github.com/usagov/usagov-2021/wiki/Work-in-Pr
 This wiki is split into 4 main sections:
 
 1. [USAgov]
-2. [How To Guides]
+2. [How To Guides](https://github.com/usagov/usagov-2021/wiki/How%E2%80%90To-Guides)
 3. [References]
 4. [Explanation]
