@@ -25,3 +25,10 @@
 ## 3. [References](https://github.com/usagov/usagov-2021/wiki/References)
 
 ## 4. [Explanations](https://github.com/usagov/usagov-2021/wiki/Explanations)
+
+<details>
+<summary>Design/Style</summary>
+<ul>
+<li><a href="https://github.com/usagov/usagov-2021/wiki/How-Our-Styles-Relate-to-USWDS">How Our Styles Relate to USWDS</a></li>
+</ul>
+</details>
