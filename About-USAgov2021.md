@@ -1,3 +1,1 @@
-## About USAgov2021
-
-## Contents
+# The USAgov Team
