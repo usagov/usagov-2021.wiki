@@ -2,6 +2,11 @@
 
 ## 1. [About USAgov2021](https://github.com/usagov/usagov-2021/wiki/About-USAgov2021)
 
+<details>
+<summary>The WebOps Team/summary>
+<ul><li><a href="https://github.com/usagov/usagov-2021/wiki/The-WebOps-Team">Team Members</a></li></ul></details>
+
+
 ## 2. [How-To Guides](https://github.com/usagov/usagov-2021/wiki/How%E2%80%90To-Guides)
 
 <details>
