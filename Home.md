@@ -11,8 +11,17 @@ This wiki is split into 4 main sections:
 
 ## About USAgov
 
+General documentation about the USAgov project.
+
 ## How-To Guides
+
+Guides the reader through the steps required to solve a problem or accomplish a goal. Solves the "How do I..." problem.
 
 ## References
 
+The technical description of the project and how to operate it. Code determined — describe key classes, functions, APIs, fields, attributes, methods, and set out how to use them.
+
 ## Explanations
+
+Understanding-orientated documentation that help clarify and illuminate a particular topic, and provide a bigger picture/context to the project.
+
