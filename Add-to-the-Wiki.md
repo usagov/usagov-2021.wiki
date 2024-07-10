@@ -4,9 +4,14 @@
 2. Find the appropriate subsection (ideal) to that your documentation falls under.
 3. If there is no pre-existing subsection that your documentation can fit under, create a new subsection by adding a h1 header.
 4. Add the title of your page in between 2 square brackets (ex: [[Page Name]]), and click save.
-5. Click on the new link for your new page
+5. Click on the new link for your new page and fill in its contents. You can preview your content using the Preview tab near the top.
+6. Click the Save Page button when you are done.
 
 # Hyperlink
 
-# New Subsection
+1.  Go to the main section ([About USAgov](https://github.com/usagov/usagov-2021/wiki/About-USAgov2021) , [How-To Guides](https://github.com/usagov/usagov-2021/wiki/How%E2%80%90To-Guides) , [References](https://github.com/usagov/usagov-2021/wiki/References) , [Explanation](https://github.com/usagov/usagov-2021/wiki/Explanations)) that your documentation falls under and click the Edit button.
+2. Find the appropriate subsection (ideal) to that your documentation falls under.
+3. If there is no pre-existing subsection that your documentation can fit under, create a new subsection by adding a h1 header.
+4. Add the title of your page in between 1 square brackets and then the URL immediately after in parenthesis (ex: [Page Name](Page URL).
+5. Click the Save Page button when you are done.
 
