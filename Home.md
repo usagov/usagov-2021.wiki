@@ -1,4 +1,4 @@
-Welcome to the usagov-2021 wiki!
+# Welcome to the usagov-2021 wiki!
 
 It is a [work in progress](https://github.com/usagov/usagov-2021/wiki/Work-in-Progress).
 
@@ -9,19 +9,19 @@ This wiki is split into 4 main sections:
 3. [References](https://github.com/usagov/usagov-2021/wiki/References)
 4. [Explanations](https://github.com/usagov/usagov-2021/wiki/Explanations)
 
-## About USAgov
+### About USAgov
 
 General documentation about the USAgov project.
 
-## How-To Guides
+### How-To Guides
 
 Guides the reader through the steps required to solve a problem or accomplish a goal. Solves the "How do I..." problem.
 
-## References
+### References
 
 The technical description of the project and how to operate it. Code determined — describe key classes, functions, APIs, fields, attributes, methods, and set out how to use them.
 
-## Explanations
+### Explanations
 
 Understanding-orientated documentation that help clarify and illuminate a particular topic, and provide a bigger picture/context to the project.
 
