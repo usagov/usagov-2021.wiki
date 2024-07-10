@@ -3,7 +3,7 @@
 ## 1. [About USAgov2021](https://github.com/usagov/usagov-2021/wiki/About-USAgov2021)
 
 <details>
-<summary>About the Application</summary>
+<summary>Onboarding Materials</summary>
 <ul><li><a href="https://github.com/usagov/usagov-2021/wiki/USAgov-Domains-Chart">USAgov Domains Chart</a></li></ul>
 </details>
 
