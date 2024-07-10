@@ -4,7 +4,9 @@
 
 <details>
 <summary>Onboarding</summary>
-<ul><li><a href="https://docs.google.com/document/d/1S8xBlNtf0CgBQnFmaLsXzJYOnos3tBXH1aV5YsdpwaI/edit#heading=h.esq1fuhtax6y">Engineer Onboarding</a></li></ul>
+<ul><li><a href="https://docs.google.com/document/d/1S8xBlNtf0CgBQnFmaLsXzJYOnos3tBXH1aV5YsdpwaI/edit#heading=h.esq1fuhtax6y">Engineer Onboarding</a></li>
+<li><a href="https://github.com/usagov/usagov-2021/blob/dev/README.md">Setup Local Env</a></li>
+</ul>
 </details>
 
 
