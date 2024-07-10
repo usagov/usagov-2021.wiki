@@ -27,7 +27,7 @@ Understanding-orientated documentation that help clarify and illuminate a partic
 
 # Contribute to Documentation
 
-(Add to the Wiki)https://github.com/usagov/usagov-2021/wiki/Add-to-the-Wiki
+[Add to the Wiki](https://github.com/usagov/usagov-2021/wiki/Add-to-the-Wiki)
 
 
 
