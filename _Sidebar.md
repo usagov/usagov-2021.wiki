@@ -4,7 +4,7 @@
 
 <details>
 <summary>Onboarding Materials</summary>
-<ul><li><a href="https://github.com/usagov/usagov-2021/wiki/USAgov-Domains-Chart">USAgov Domains Chart</a></li></ul>
+<ul><li><a href="https://docs.google.com/document/d/1S8xBlNtf0CgBQnFmaLsXzJYOnos3tBXH1aV5YsdpwaI/edit#heading=h.esq1fuhtax6y">Engineer Onboarding</a></li></ul>
 </details>
 
 
