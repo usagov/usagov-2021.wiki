@@ -10,7 +10,7 @@
 # Hyperlink Page
 
 1. Go to the main section ([About USAgov](https://github.com/usagov/usagov-2021/wiki/About-USAgov2021) , [How-To Guides](https://github.com/usagov/usagov-2021/wiki/How%E2%80%90To-Guides) , [References](https://github.com/usagov/usagov-2021/wiki/References) , [Explanation](https://github.com/usagov/usagov-2021/wiki/Explanations)) that your documentation falls under and click the Edit button.
-2. (PREFERRED) Find the appropriate subsection (ideal) to that your documentation falls under.
+2. (PREFERRED) Find the appropriate subsection that your documentation falls under.
 3. If there is no pre-existing subsection that your documentation can fit under, create a new subsection by adding a h1 header.
 4. Add the title of your page in between 1 square brackets and then the URL immediately after in parenthesis (ex: [Page Name](Page URL)).
 5. Click the Save Page button when you are done.
