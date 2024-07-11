@@ -1,1 +1,0 @@
-* [Benefits Search](https://github.com/usagov/usagov-2021/blob/dev/docs/BenefitsSearch.md)
