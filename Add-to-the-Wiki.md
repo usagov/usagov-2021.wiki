@@ -7,7 +7,8 @@
 5. Click on the new link for your new page and fill in its contents. You can preview your content using the Preview tab near the top.
 6. Click the Save Page button when you are done.
 
-# Hyperlink Page
+# Hyperlink *
+_* meant for Google docs/readMes/other pre-existing documentation_
 
 1. Go to the main section ([About USAgov](https://github.com/usagov/usagov-2021/wiki/About-USAgov2021) , [How-To Guides](https://github.com/usagov/usagov-2021/wiki/How%E2%80%90To-Guides) , [References](https://github.com/usagov/usagov-2021/wiki/References) , [Explanation](https://github.com/usagov/usagov-2021/wiki/Explanations)) that your documentation falls under and click the Edit button.
 2. (PREFERRED) Find the appropriate subsection that your documentation falls under.
