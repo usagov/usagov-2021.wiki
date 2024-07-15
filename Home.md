@@ -29,8 +29,8 @@ Understanding-orientated documentation that help clarify and illuminate a partic
 
 # Using the Documentation
 
-* [Search For Documentation]
-* [Using the Page Index]
+* [[Search For Documentation]]
+* [[Using the Page Index]]
 
 # Contribute to Documentation
 
