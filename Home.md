@@ -1,6 +1,6 @@
-# Welcome to the usagov-2021 wiki!
+# Welcome to the usagov-2021 documentation wiki!
 
-It is a [work in progress](https://github.com/usagov/usagov-2021/wiki/Work-in-Progress).
+This is a [work in progress](https://github.com/usagov/usagov-2021/wiki/Work-in-Progress).
 
 This wiki is split into 4 main sections:
 
