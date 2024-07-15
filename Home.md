@@ -1,6 +1,8 @@
-# Welcome to the usagov-2021 documentation wiki!
+# Welcome to the USAgov-2021 Documentation Wiki!
 
 This is a [work in progress](https://github.com/usagov/usagov-2021/wiki/Work-in-Progress).
+
+# Documentation Structure 
 
 This wiki is split into 4 main sections:
 
@@ -24,6 +26,11 @@ The technical description of the project and how to operate it. Code determined 
 ### Explanations
 
 Understanding-orientated documentation that help clarify and illuminate a particular topic, and provide a bigger picture/context to the project.
+
+# Using the Documentation
+
+* [Search For Documentation]
+* [Using the Page Index]
 
 # Contribute to Documentation
 
