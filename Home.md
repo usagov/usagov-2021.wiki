@@ -27,7 +27,8 @@ Understanding-orientated documentation that help clarify and illuminate a partic
 
 # Contribute to Documentation
 
-[How to Add to the Wiki](https://github.com/usagov/usagov-2021/wiki/Add-to-the-Wiki)
-
+* [How to Add to the Wiki](https://github.com/usagov/usagov-2021/wiki/Add-to-the-Wiki)
+* [Basic Markdown Guide](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+* [Advanced Markdown Guide](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting)
 
 
