@@ -4,3 +4,4 @@
 2. Type in your search
 3. Click on the Wiki tab in the git repo index
 <img width="280" alt="image" src="https://github.com/user-attachments/assets/88bb403d-beda-4520-91a7-20d60c42658c">
+4. Search results from the Wiki will appear
