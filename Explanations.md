@@ -5,4 +5,3 @@
 * [USAgov Redirects](https://github.com/usagov/usagov-2021/blob/dev/docs/redirects.md)
 
 # What Is...?
-* [Nginx](https://docs.google.com/document/d/1ZytbaTb7MAbLQK-wiIXvTAxMIX28thhcC33VcaVhlVU/edit#heading=h.dt8nxguq4k6p)
