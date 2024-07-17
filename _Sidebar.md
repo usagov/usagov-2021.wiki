@@ -10,12 +10,6 @@
 <li><a href="https://github.com/usagov/usagov-2021/wiki/How-to-Use-USWDS-Tokens">How to Use USWDS Tokens</a></li>
 </ul>
 </details>
-<details>
-<summary>Third Party</summary>
-<ul>
-<li><a href="https://github.com/usagov/usagov-2021/wiki/How-to-Use-USWDS-Tokens">How to Use USWDS Tokens</a></li>
-</ul>
-</details>
 
 ## 3. [References](https://github.com/usagov/usagov-2021/wiki/References)
 
