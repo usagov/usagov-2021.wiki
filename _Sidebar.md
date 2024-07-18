@@ -1,5 +1,6 @@
 # [USAgov Wiki Home](./Home)
 ## 1. [About USAgov2021](./About-USAgov2021)
-## 2. [Explanations](./Explanations)
-## 3. [How‐To Guides](./How‐To-Guides)
-## 4. [References](./References)
+## 2. [How‐To Guides](./How‐To-Guides)
+## 3. [References](./References)
+## 4. [Explanations](./Explanations)
+
