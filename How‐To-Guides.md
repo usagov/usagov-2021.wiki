@@ -6,7 +6,7 @@
 * [USWDS Tokens](https://github.com/usagov/usagov-2021/wiki/How-to-Use-USWDS-Tokens)
 
 # CMS
-* [Set Up Local Dev]()
+* [Set Up Local Dev](https://github.com/usagov/usagov-2021/blob/dev/README.md)
 * [Debugging](https://docs.google.com/document/d/1sAK17RtTEOVsXWEU1FJZTlz_0DhHaOijp8HUIZkpRHw/edit)
 
 # Third Party Tools
