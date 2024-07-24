@@ -5,6 +5,10 @@
 # Design/Styling
 * [USWDS Tokens](https://github.com/usagov/usagov-2021/wiki/How-to-Use-USWDS-Tokens)
 
+# CMS
+* [Set Up Local Dev]()
+* [Debugging](https://docs.google.com/document/d/1sAK17RtTEOVsXWEU1FJZTlz_0DhHaOijp8HUIZkpRHw/edit)
+
 # Third Party Tools
 * [Sitemap](https://docs.google.com/document/d/16veJH0AmC5XplYnBmivAj4_4q5cEJzPQrcHhYGpCXMM/)
 * [MinIO](https://github.com/usagov/usagov-2021/blob/dev/docs/MinIO_for_Dev.md)
