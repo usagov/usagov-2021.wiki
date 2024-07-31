@@ -6,7 +6,7 @@
 
 
 # Project Background
-* [USAgov Handbook](https://docs.google.com/document/d/1bcHnwf_r--DQh3ANrmyjC1KjDB5WaaWPXwrccY3aEwg/edit#heading=h.z6ne0og04bp5) (gdocs)
+* [USAgov Handbook](https://docs.google.com/document/d/1bcHnwf_r--DQh3ANrmyjC1KjDB5WaaWPXwrccY3aEwg/edit#heading=h.z6ne0og04bp5) (gdoc)
 
 # Onboarding and Set Up
 * [Engineer Onboarding](https://docs.google.com/document/d/1S8xBlNtf0CgBQnFmaLsXzJYOnos3tBXH1aV5YsdpwaI/edit#heading=h.esq1fuhtax6y) (gdoc)
