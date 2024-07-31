@@ -2,13 +2,14 @@
 * [Backup and Restoration Instructions](https://github.com/usagov/usagov-2021/blob/dev/bin/snapshot-backups/README-DR.md) (rdME)
 
 # Security Plans
+* [SSIP](https://docs.google.com/document/d/12Z3fUsiIqYXogbxzcXfy8UokJkP-g6Pyj8-ocwrl_Pk/edit) (gdoc)
 
 
 # Project Background
 * [USAgov Handbook](https://docs.google.com/document/d/1bcHnwf_r--DQh3ANrmyjC1KjDB5WaaWPXwrccY3aEwg/edit#heading=h.z6ne0og04bp5) (gdocs)
 
 # Onboarding and Set Up
-* [Engineer Onboarding](https://docs.google.com/document/d/1S8xBlNtf0CgBQnFmaLsXzJYOnos3tBXH1aV5YsdpwaI/edit#heading=h.esq1fuhtax6y) (gdocs)
+* [Engineer Onboarding](https://docs.google.com/document/d/1S8xBlNtf0CgBQnFmaLsXzJYOnos3tBXH1aV5YsdpwaI/edit#heading=h.esq1fuhtax6y) (gdoc)
 * [Setup Local Env](https://github.com/usagov/usagov-2021/blob/dev/README.md) (rdME)
 * [Setup Benefit.gov Page](https://github.com/usagov/usagov-2021/blob/dev/docs/BenefitsSearch.md) (rdME)
 
