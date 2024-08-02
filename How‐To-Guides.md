@@ -1,5 +1,5 @@
 # Accessibility
-* [Frontend Accessibility](https://digital.gov/guides/accessibility-for-teams/front-end-development/#content-start) (link)
+* [Frontend Accessibility](https://digital.gov/guides/accessibility-for-teams/front-end-development/#content-start) (external)
 
 # Application Components
 * [Add/Edit a Site Banner](https://docs.google.com/document/d/1kB3H3fnC_QEt9zwil_XZVLM-xWW94erLF0tILfre7hA/edit#heading=h.z6ne0og04bp5) (gdoc)
