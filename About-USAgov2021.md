@@ -15,4 +15,4 @@
 
 
 # Project Workflow
-* [[Mermaid Flowchart]]
+* [[Mermaid Flowchart]] (wiki)
