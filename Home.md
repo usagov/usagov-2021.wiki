@@ -30,12 +30,11 @@ Understanding-orientated documentation that help clarify and illuminate a partic
 # Using the Documentation
 
 * [[Search For Documentation]] (wiki)
-* [[Using the Page Index]]
 
 # Contribute to Documentation
 
 * [How to Add to the Wiki](https://github.com/usagov/usagov-2021/wiki/Add-to-the-Wiki) (wiki)
-* [Basic Markdown Guide](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) (link)
-* [Advanced Markdown Guide](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting) (link)
+* [Basic Markdown Guide](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) (external)
+* [Advanced Markdown Guide](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting) (external)
 * [[Using the Command Line]] (wiki)
 
