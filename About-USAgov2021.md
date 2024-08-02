@@ -16,3 +16,6 @@
 
 # Project Workflow
 * [[Mermaid Flowchart]] (wiki)
+
+# Team Progress
+* [WebOps Demos](https://docs.google.com/document/d/1qaVtwN_Ev4gkmsBGPirKFZMcEFbelNnuR8OVVZmFb3E/edit#heading=h.jltrvgfgvuw6) (gdoc)
