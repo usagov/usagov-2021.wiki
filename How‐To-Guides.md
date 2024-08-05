@@ -8,7 +8,7 @@
 # CI/CD
 * [Deploy to Stage](https://docs.google.com/document/d/1NgH8EQOZ8uKLibsrTmpFugStzQfsZnidwjwyHSGW71o/edit) (gdoc)
 * [Deploy to Prod](https://docs.google.com/document/d/13lX3Fuu7Vh2yYEdL5OO7557w2TOrxjSotn2DbePatjM/edit) (gdoc)
-* [Jira](https://drive.google.com/file/d/18jOAEhAOqBbj_T70IgKOF2cGJO43DX1R/view?usp=sharing) (gdrive)
+* [Jira](https://drive.google.com/file/d/18jOAEhAOqBbj_T70IgKOF2cGJO43DX1R/view?usp=sharing) (gdrive video)
 
 
 # CMS
