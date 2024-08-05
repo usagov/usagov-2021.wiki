@@ -19,7 +19,7 @@ General documentation about the USAgov project.
 
 Guides the reader through the steps required to solve a problem or accomplish a goal. Solves the "How do I..." problem.
 
-### References
+### Technical References
 
 The technical description of the project and how to operate it. Code determined — describe key classes, functions, APIs, fields, attributes, methods, etc — and set out how to use them.
 
