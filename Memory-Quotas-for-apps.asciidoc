@@ -15,5 +15,6 @@ vote-dev            | 3.4
 vote-dmz            | 0.2
 vote-prod           | 3.4
 vote-stage          | 2.2
+----------------------------------------
 Total               | 31.6
 
