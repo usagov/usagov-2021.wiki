@@ -1,3 +1,5 @@
+Memory quotas set for each app. 
+
        Space        | Memory Quta (in GB)
 ------------------- | ------------------
 benefit-finder-dev  | 1.6
