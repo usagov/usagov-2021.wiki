@@ -12,6 +12,7 @@
 # Working with Cloud.gov
 * [Inspecting memory usage](https://docs.google.com/document/d/1OcwHNUy_6yKTOf4d5zweoI1MUXuAEVoMaq8aaq7V5aQ/edit#heading=h.vmyrjiqi7xxo) (gdoc)
 * [Static exports on pages.cloud.gov](https://github.com/usagov/usagov-2021/blob/dev/docs/PagesCloudGov.md) (rdMe)
+* [CPU entitlement](CPU-entitlement-in-cloud.gov) (wiki)
 
 # Testing
 * [Cypress Tests](https://docs.google.com/spreadsheets/d/18gBL1WuTQAKJqHGmj0m_3-3QxnmxDtgUDIL1vPnqutU/edit?gid=1840631947#gid=1840631947) (gsheet)
