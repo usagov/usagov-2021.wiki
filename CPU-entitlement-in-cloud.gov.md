@@ -1,5 +1,3 @@
-# CPU entitlement in cloud.gov
-
 Cloud Foundry (the software cloud.gov uses) reports a "cpu" metric on apps. Unfortunately this metric is misleading; it tells us how much CPU an app is using as a percentage of the virtual host's CPU. Typically an app shares that CPU with other apps, so this metric doesn't help us much. For example: 
 
 * Less CPU is available to an app when other apps on the same host are using CPU
