@@ -14,5 +14,8 @@
 * [Static exports on pages.cloud.gov](https://github.com/usagov/usagov-2021/blob/dev/docs/PagesCloudGov.md) (rdMe)
 * [CPU entitlement](CPU-entitlement-in-cloud.gov) (wiki)
 
+# Contact center integration
+* The contact center uses a [Drupal API to update their knowledge base with content from the USAGov web site](https://docs.google.com/document/d/11_-trxxTP_vWgtiLYrjKrB4AMPk0esB4zNLPatOirQY/edit#heading=h.amzmlrpv6el3). (gDoc)
+
 # Testing
 * [Cypress Tests](https://docs.google.com/spreadsheets/d/18gBL1WuTQAKJqHGmj0m_3-3QxnmxDtgUDIL1vPnqutU/edit?gid=1840631947#gid=1840631947) (gsheet)
