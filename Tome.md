@@ -1,9 +1,7 @@
-
-
-
 ## Usage
 
 [Tome](https://tome.fyi/docs/) is a contrib module that understands Drupal and knows how to export published pages.
+
 Run `scripts/tome-static.sh` to kick off an export that saves pages to `html/`. To crawl pages efficiently, Tome spins up multiple export processes. Each process exports one or more path.
 
   * `TOME_PROCESS_COUNT` environment variable controls number of parallel processes to run.
