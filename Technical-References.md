@@ -8,6 +8,7 @@
 * [Federal Directory](https://github.com/usagov/usagov-2021/blob/dev/docs/Federal_Directory.md) (rdME)
 * [Home Page](https://github.com/usagov/usagov-2021/blob/dev/docs/HomePage.md) (rdME)
 * [Datalayer for Google Tag Manager](https://github.com/usagov/usagov-2021/blob/dev/docs/Datalayer_for_GTM.md) (rdMe)
+* [USAGOV Menus Module](usagov-menus-module) (wiki)
 
 # Working with Cloud.gov
 * [Inspecting memory usage](https://docs.google.com/document/d/1OcwHNUy_6yKTOf4d5zweoI1MUXuAEVoMaq8aaq7V5aQ/edit#heading=h.vmyrjiqi7xxo) (gdoc)
