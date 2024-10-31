@@ -8,7 +8,7 @@ There were multiple blocks configured, depending on language and other visibilit
 
 Added `customs/usagov_menus` module to provide the left sidebar and mobile menu blocks.
 
-   * `usagov_menus.module` defines a theme function for each block.
+   * `usagov_menu.module` defines a theme function for each block.
    * `src/plugin/block` has a custom class per menu. They extend an `AbstractMenuBlock` class with common methods for querying Drupal menus, breadcrumbs.
    * `templates/` holds one twig template for each. Frequently used bits of markup are wrapped in Twig macros.
 
