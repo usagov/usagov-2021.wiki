@@ -36,7 +36,7 @@ If you're updating the tome export process and need to validate that your change
 1. Make two exports for comparison
     - make a tome export of local using the dev branch, rename html/ to html-dev/ Also in the usagov_ssh_postprocessing module, renamed save the published pages CSV for the dev run to compare in the next step.
     -  switch to this branch, make a tome export, rename to html-dev
-2. Compare HTML(html-tidy config attached)
+2. Compare HTML ([tidy-config.txt](https://github.com/user-attachments/files/17623641/tidy-config.txt) config attached)
     - use html-tidy + find command to "normalize" the HTML output in each directory. Use the option to remove indentation. In each HTML folder run a command like the following. Ensure the HTML folder and its contents are writable.
     `find . -name '*.html' -type f -print -exec tidy -config ../tidy-config.txt --warn-proprietary-attributes false -mq '{}' \;`
     - use diff + grep to compare the contents of both directories to confirm the HTML is same between branches. Something like this where diff ignores the cache busting query string drupls adds to CSS and JS files will give you a file to review in a text editor..:
