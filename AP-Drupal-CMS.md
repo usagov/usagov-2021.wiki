@@ -15,9 +15,9 @@ DRAFT
 C4Context
   title Drupal CMS
   Boundary(internet, "Internet", "the web") {
-    Person(AnonUser, "Anonymous user")
     Person(ContentEditor, "Content editor")
     System(GSAAuth, "GSA Auth")
+    Person(AnonUser, "Anonymous user")
     Boundary(cloud_gov_boundary, "Cloud.gov", "") {
       Boundary(usagov_boundary, "USAgov org boundary", "") {
         Container(cms_app, "CMS", "drupal, nginx")
@@ -31,10 +31,10 @@ C4Context
   Rel(ContentEditor, GSAAuth, "HTTPS")
   Rel(cms_app, s3_storage, "HTTPS/TLS", "read/write")
   Rel(cms_app, rds_database, "TLS", "read/write")    
-  UpdateRelStyle(ContentEditor, cms_app, $offsetX="0", $offsetY="-60")
-  UpdateRelStyle(AnonUser, cms_app, $offsetX="0", $offsetY="-60")
+  UpdateRelStyle(ContentEditor, cms_app, $offsetX="-20", $offsetY="-180")
+  UpdateRelStyle(AnonUser, cms_app, $offsetX="-90", $offsetY="-90")
   UpdateElementStyle(AnonUser, $bgColor="gray")
   UpdateElementStyle(s3_storage, $bgColor="yellow", $fontColor="black")
-
+  UpdateLayoutConfig($c4ShapeInRow="2")
 
 ```
