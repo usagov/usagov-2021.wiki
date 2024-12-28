@@ -1,4 +1,4 @@
-The Drupal CMS runs Drupal plus some additional services in order to build the static assets for the [[Public static web site|AP-Public-static-website]]:
+The Drupal CMS runs Drupal plus some additional services in order to build the static assets for the [[Public static web site]]: 
 
  - Drupal
  - nginx
@@ -13,7 +13,7 @@ DRAFT
 ```mermaid
 
 C4Context
-  title Drupal CMS
+  title Drupal CMS diagram
   Boundary(internet, "Internet", "the web") {
     Person(ContentEditor, "Content editor")
     System(GSAAuth, "GSA Auth")
