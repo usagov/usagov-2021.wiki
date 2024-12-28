@@ -2,11 +2,11 @@ These descriptions cover some of the techniques we're using to provide web servi
 
 ## Public static web site (www.usa.gov)
 
-[[Public static web site|AP-Public-static-website]]
+[[Public static web site]]
 
 ## Drupal CMS
 
-[[Drupal CMS|AP-Drupal-CMS]]
+[[Drupal CMS]]
 
 ## Polled API
 
