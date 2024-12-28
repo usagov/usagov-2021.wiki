@@ -6,20 +6,20 @@ DRAFT
 
 C4Context
   title Public static website
-  Boundary(internet, "Internet") {
+  Boundary(internet, "Internet", "the web") {
     Person(publicUser, "Public web user")
-    System(ExtSvc, "external service")
-    Boundary(cloud_gov_boundary, "Cloud.gov boundary") {
-      System(CDN, "CloudFront CDN (except in Dev)")
-      Boundary(usagov_boundary, "USAgov org boundary") {
-        Container(www_app, "WWW", "nginx", "reverse proxy")
-	ContainerDb(s3, "S3 storage", "stores static web assets")
+    System(ExtSvc, "external service", "examples include GA, tag manager, chat")
+    Boundary(cloud_gov_boundary, "Cloud.gov", "") {
+      System(CDN, "CloudFront CDN (except in Dev)", "cache, distribution")
+      Boundary(usagov_boundary, "USAgov org boundary", "") {
+        Container(www_app, "WWW", "nginx", "reverse proxy", "")
+        ContainerDb(s3_storage, "S3 storage", "static web assets")
       }
     }
   }
   Rel(publicUser, CDN, "HTTPS", "GET,HEAD")
   Rel(CDN, www_app, "HTTPS")
-  Rel(www_app, s3, "HTTPS")
+  Rel(www_app, s3_storage, "HTTPS", "GET,HEAD")
   Rel(publicUser, ExtSvc, "HTTPS", "fetch/xhr")
-
+  UpdateElementStyle(s3_storage, $bgColor="yellow", $fontColor="black")  
 ```
