@@ -2,7 +2,7 @@ These descriptions cover some of the techniques we're using to provide web servi
 
 ## Public static web site (www.usa.gov)
 
-[[Architecture-Patterns/Public-static-website|Public static web site]]
+[[Architecture-Patterns/Public-static-website.md|Public static web site]]
 
 ## Drupal CMS
 
