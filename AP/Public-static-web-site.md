@@ -1,3 +1,5 @@
+_Part of USAGov [[Architecture patterns]]_
+
 www.usa.gov, or "www," is a static web site behind a CDN.
 
 DRAFT
