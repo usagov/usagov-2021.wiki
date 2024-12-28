@@ -48,9 +48,9 @@ GSA Auth provides authentication. There is an implicit communication between the
 ## Key connections to other systems
 
 - **S3 storage** is the same as the **S3 storage** used by the [[Public static web site]]
-- The [WAF-app|**WAF**] sits between the public internet and the **CMS**.
-- The **CMS** app uses the **[Egress-proxy|Egress proxy]**
-- A log drain connects the **CMS** app to the log shipper.
+- The **[[WAF app]]** sits between the public internet and the **CMS**.
+- The **CMS** app uses the **[[Egress proxy]]**
+- A log drain connects the **CMS** app to the **[[Log shipper]]**.
 
 
 
