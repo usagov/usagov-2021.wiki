@@ -14,15 +14,15 @@ C4Context
       Boundary(usagov_boundary, "USAgov org boundary", "") {
         Container(cms_app, "CMS", "drupal, nginx")
         ContainerDb(s3_storage, "S3 storage", "static web assets")
-        ContainerDb(rds_database, "RDS", "Drupal data", "mySQL")	
+        ContainerDb(rds_database, "RDS", "Drupal data", "mySQL")
       }
     }
   }
-  Rel(DrupalUser, cms_app, "HTTPS", "GET,HEAD,POST,PATCH")  
+  Rel(DrupalUser, cms_app, "HTTPS", "GET,HEAD,POST,PATCH")
   Rel(AnonUser, cms_app, "HTTPS", "GET,HEAD")
   Rel(DrupalUser, GSAAuth, "HTTPS")
   Rel(cms_app, s3_storage, "HTTPS/TLS", "read/write")
-  Rel(cms_app, rds_database, "TLS", "read/write")    
+  Rel(cms_app, rds_database, "TLS", "read/write")
   UpdateRelStyle(DrupalUser, cms_app, $offsetX="-20", $offsetY="-180")
   UpdateRelStyle(AnonUser, cms_app, $offsetX="-90", $offsetY="-90")
   UpdateElementStyle(AnonUser, $bgColor="gray")
@@ -47,12 +47,7 @@ GSA Auth provides authentication. There is an implicit communication between the
 
 ## Key connections to other systems
 
-- **S3 storage** is the same as the **S3 storage** used by the [[Public static web site]]
+- **S3 storage** is the same as the **S3 storage** used by the [[Public static web site]]. The CMS app writes to this S3 bucket and the WWW app reads from it.
 - The **[[WAF app]]** sits between the public internet and the **CMS**.
-- The **CMS** app uses the **[[Egress proxy]]**
+- The **CMS** app uses the **[[Egress proxy]]** to send APM data to New Relic
 - A log drain connects the **CMS** app to the **[[Log shipper]]**.
-
-
-
-
-

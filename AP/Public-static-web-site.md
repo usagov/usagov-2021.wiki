@@ -1,8 +1,7 @@
 _Part of USAGov [[Architecture patterns]]_
 
-www.usa.gov, or "www," is a static web site behind a CDN.
+www.usa.gov, or "www," is a static web site behind a CDN. (The dev environment lacks the CDN, because the dev servers reject traffic from outside the GSA network.)
 
-DRAFT
 
 ```mermaid
 
@@ -23,5 +22,18 @@ C4Context
   Rel(CDN, www_app, "HTTPS")
   Rel(www_app, s3_storage, "HTTPS", "GET,HEAD")
   Rel(publicUser, ExtSvc, "HTTPS", "fetch/xhr")
-  UpdateElementStyle(s3_storage, $bgColor="yellow", $fontColor="black")  
+  UpdateElementStyle(s3_storage, $bgColor="yellow", $fontColor="black")
 ```
+
+## The WWW app includes
+
+ - nginx
+ - s6 overlay (process supervision)
+
+Nginx configuration handles retrieving the s3 objects to serve web requests, serving language-specific 404 pages, normalizing paths, and many internal redirects.
+
+## Key connections to other systems
+
+- **S3 storage** is the same as the **S3 storage** used by the [[Drupal CMS]] app. The CMS app writes to this S3 bucket and the WWW app reads from it.
+- The **[[WAF app]]** sits between the public internet and the **WWW** app.
+- A log drain connects the **WWW** app to the **[[Log shipper]]**.
