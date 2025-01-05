@@ -1,1 +1,0 @@
-_Part of USAGov [[Architecture patterns]]_

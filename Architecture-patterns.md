@@ -26,16 +26,16 @@ These descriptions cover some of the techniques we're using to provide web servi
   - Forbid some traffic
   - Serve "redirects" for requests to decommissioned domains
 
-## Polled API
+## API poller
 
-We can use the Polled API pattern when the data will vary over time, but will be the same for every visitor within a given timeframe.
+We can use the API poller pattern when the data will vary over time, but will be the same for every visitor within a given timeframe.
 
 - Audience: general public
 - Purpose: Retrieve data from an API server and summarize it for use in a web page or web application
   - Authenticate securely with the API server
   - Limit the number of API requests we make, compared with on-demand queries
-  - Refresh data at a regular rate, independent of content updates made in the Drupal CMS
-  - [[Polled API]] diagram
+  - Refresh data at a regular rate, independent of updates to the Public static site
+  - [[API Poller]] diagram
 
 ### A note about crons
 
@@ -63,6 +63,7 @@ We deploy apps (except for the egress proxy) into cloud.gov spaces that [disallo
   - Calling an external API
   - Sending log data to New Relic
 - [[Egress proxy]] diagram
+
 
 
 ## Log shipper
