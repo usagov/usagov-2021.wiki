@@ -1,7 +1,6 @@
-# Drupal CMS
+# Architecture patterns
 
-# Scripts
-* [lazyloadBgImages.js](https://github.com/usagov/usagov-2021/wiki/lazyloadBgImages.js) (wiki)
+[[Architecture patterns]] in use (or planned) for this project.
 
 # Project Components
 * [Benefits Search](https://github.com/usagov/usagov-2021/blob/dev/docs/BenefitsSearch.md) (rdME)
@@ -21,3 +20,6 @@
 
 # Testing
 * [Cypress Tests](https://docs.google.com/spreadsheets/d/18gBL1WuTQAKJqHGmj0m_3-3QxnmxDtgUDIL1vPnqutU/edit?gid=1840631947#gid=1840631947) (gsheet)
+
+# Scripts
+* [lazyloadBgImages.js](https://github.com/usagov/usagov-2021/wiki/lazyloadBgImages.js) (wiki)
