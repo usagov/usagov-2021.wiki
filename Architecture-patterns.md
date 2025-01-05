@@ -1,4 +1,4 @@
-These descriptions cover some of the techniques we're using to provide web services. They are not complete or exact diagrams of what we've actually deployed. Instead, they're meant to provide a conceptual overview.
+These descriptions cover some of the techniques we're using to provide web services. They're meant to provide a conceptual overview. These are _not_ complete or exact diagrams of what we've actually deployed.
 
 ## Public static web site
 

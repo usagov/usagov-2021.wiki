@@ -37,3 +37,11 @@ Nginx configuration handles retrieving the s3 objects to serve web requests, ser
 - **S3 storage** is the same as the **S3 storage** used by the [[Drupal CMS]] app. The CMS app writes to this S3 bucket and the WWW app reads from it.
 - The **[[WAF app]]** sits between the public internet and the **WWW** app.
 - A log drain connects the **WWW** app to the **[[Log shipper]]**.
+
+## Implementation notes
+
+ - Docker image. We use a base linux image and explicitly add most of what's needed. This started off as a stripped-down copy of the CMS container; it could probably be made even simpler.
+ - Dockerfile: [Dockerfile-www|https://github.com/usagov/usagov-2021/blob/dev/.docker/Dockerfile-www]
+ - Source files for image:
+   - https://github.com/usagov/usagov-2021/tree/dev/.docker/src-www
+ - **Not** part of the build for local development

@@ -39,7 +39,7 @@ C4Context
    - Run drupal/tome to generate static HTML
    - Assemble static HTML plus other assets
    - Copy all to S3 (aws-s3)
- - Cron (via s6 overlay)
+ - Cron (via [s6 overlay|https://github.com/just-containers/s6-overlay])
 
 ## GSA Auth
 
@@ -51,3 +51,12 @@ GSA Auth provides authentication. There is an implicit communication between the
 - The **[[WAF app]]** sits between the public internet and the **CMS**.
 - The **CMS** app uses the **[[Egress proxy]]** to send APM data to New Relic
 - A log drain connects the **CMS** app to the **[[Log shipper]]**.
+
+## Implementation notes
+
+ - Docker image. We use a base linux image and explicitly add most of what's needed. This is our most complex build, with two intermediate containers (_composer_ and _node_) used to build assets for the final _cms_ container.
+ - Dockerfile: [Dockerfile-cms|https://github.com/usagov/usagov-2021/blob/dev/.docker/Dockerfile-cms]
+ - Source files for image:
+   - https://github.com/usagov/usagov-2021/tree/dev/.docker/src-cms
+   - Many other repo directories; look for COPY in Dockerfile-cms
+ - Part of the build for local development
