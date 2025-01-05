@@ -41,7 +41,7 @@ Nginx configuration handles retrieving the s3 objects to serve web requests, ser
 ## Implementation notes
 
  - Docker image. We use a base linux image and explicitly add most of what's needed. This started off as a stripped-down copy of the CMS container; it could probably be made even simpler.
- - Dockerfile: [Dockerfile-www|https://github.com/usagov/usagov-2021/blob/dev/.docker/Dockerfile-www]
+ - Dockerfile: [Dockerfile-www](https://github.com/usagov/usagov-2021/blob/dev/.docker/Dockerfile-www)
  - Source files for image:
    - https://github.com/usagov/usagov-2021/tree/dev/.docker/src-www
  - **Not** part of the build for local development
