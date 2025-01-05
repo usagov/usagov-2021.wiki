@@ -10,7 +10,7 @@ In the "API poller" pattern, an app gathers data from an API server on a periodi
  - Highly scalable; traffic from the public hits an s3 bucket. Could add Cloudfront if further caching is needed.
  - Consistent rate of use of the polled API; no danger of exceeding a quota
  - Server-to-server API access protects API credentials
- -
+
 
 ```mermaid
 
