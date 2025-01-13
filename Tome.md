@@ -45,4 +45,4 @@ If you're updating the tome export process and need to validate that your change
 3 Compare number of redirects in each export directory to confirm its the same. Use this command inside each directory:
 `grep -r 'http-equiv=\"refresh\"' . | wc -l`
 
-4. Compare published pages CSV output. You should sort each in the same order - tome may not output paths in the same order between runs. Sorting by page type, node id, full url, and title should be sufficient. Use `diff` to compare the output. A visual diff tool like WinMerge or Meld may be more useful in spotting differences.
+4. Compare published pages CSV output. The files should list pages in the same order. If not sorting by page type, node id, full url, and title should be sufficient. Use `diff` to compare the output. A visual diff tool like WinMerge or Meld is very helpful for spotting differences.
