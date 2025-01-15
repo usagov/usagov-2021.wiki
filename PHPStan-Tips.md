@@ -38,7 +38,7 @@ Function foo() has parameter $bar with no value type specified in iterable type 
 
 If it is an array of scalar values (ints, strings, etc), add square brackets after the type.
 
-```
+```php
 /**
  * @param int[] $x
  * @return string[]
@@ -48,7 +48,7 @@ function foo(array $x): array
 
 Likewise, if its an array holding objects of a specific class:
 
-```
+```php
 /**
  * @param NodeInterface[] $x
  */
@@ -71,4 +71,45 @@ function foo(array $options): void {
 
 }
 ```
+
+If the keys can be anything and values can be arbitrary types , including objects, use `mixed`. Arrays used by hooks and preprocess functions are like this.
+
+```php
+// caller can set whatever key and values they want
+$opt = [
+   'title' => 'Foo',
+   'author' => $authorObject,
+   'pubDate' => new \DateTime('March 3, 2012');
+
+];
+
+
+/**
+ * @param array<string, mixed> $options
+ */
+function foo(array $options): void {
+
+}
+```
+
+If you know the keys are limited to set of values, you should describe the [array shape](https://phpstan.org/writing-php-code/phpdoc-types#array-shapes) as specifically as possible.
+
+```php
+// array must have these 3 keys
+$opt = [
+   'title' => 'Foo',
+   'author' => $authorObject,
+   'pubDate' => new \DateTime('March 3, 2012');
+];
+
+
+/**
+ * @param array{title: string, author: app\Author, pubDate: \Datetime> $options
+ */
+function foo(array $options): void {
+
+}
+```
+
+
 
