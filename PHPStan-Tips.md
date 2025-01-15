@@ -27,3 +27,48 @@ It can be replaced with:
 ```php
 do_something($x);
 ```
+
+## Describring arrays via docblocks
+
+When you use the array type hint for an argument or return type, PHPStan will ask you to describe it via docblock
+
+```
+Function foo() has parameter $bar with no value type specified in iterable type array.
+```
+
+If it is an array of scalar values (ints, strings, etc), add square brackets after the type.
+
+```
+/**
+ * @param int[] $x
+ * @return string[]
+ */
+function foo(array $x): array
+```
+
+Likewise, if its an array holding objects of a specific class:
+
+```
+/**
+ * @param NodeInterface[] $x
+ */
+function foo(array $x): bool
+```
+
+The syntax below can be used arrays with string indexes. If it's a simple list holding the same scalar types, you can indicate that in the docblock with angle brackets.
+
+```php
+$opt = [
+   'title' => 'Foo',
+   'author' => 'Jane Doe',
+];
+
+
+/**
+ * @param array<string, string> $options
+ */
+function foo(array $options): void {
+
+}
+```
+
