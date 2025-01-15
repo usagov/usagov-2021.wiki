@@ -25,5 +25,5 @@ do_something($x ?? NULL),
 It can be replaced with:
 
 ```php
-do_something($x),
+do_something($x);
 ```
