@@ -13,3 +13,17 @@ Check the body of the function for `return` statements that return a variable or
 * If it returns an array, set the return type to `array`. You'll have to describe what kind of an array is returned via a docblock comment.
 * If it doesn't return any values, like most preprocess hooks, set the return type to `void`
   `function foo(string $in): void`
+
+## Variables always exist
+
+If PHPSTan complains that "Variable $x on left side of ?? always exists and is not nullable", it's saying that based on the types `$x` will always have a nopn- value so the null coallesce operator will not do anything. Usually, it's an expressoin line like this:
+
+```php
+do_something($x ?? NULL),
+```
+
+It can be replaced with:
+
+```php
+do_something($x),
+```
