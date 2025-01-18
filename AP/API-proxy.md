@@ -1,1 +1,54 @@
 _Part of USAGov [[Architecture patterns]]_
+
+In order to use data from external web services "on the fly," we'll need a server to handle the connection to the external service.
+
+- Audience: general public (via client-side javascript)
+- Purpose: Retrieve data from an API server for use in a web page or web application
+  - Authenticate securely with the API server
+  - Cache results as appropriate, to limit the number of API requests made
+  - API requests may be user-specific and on-demand
+
+## Advantages
+
+ - Can serve data that's updated in real time (dependent on the external service)
+ - Server-to-server API access protects API credentials
+
+## Caveats
+
+ - UX must account for possibility of the API Proxy or the external service being down (graceful degradation, distinguish "outage" from "no data")
+ - More subject to overload or DDoS than a static site; consider caching responses where possible
+ - Might use a separate domain from main public site so it doesn't share a WAF
+
+```mermaid
+
+C4Context
+  title API proxy
+  Boundary(internet, "Internet", "the web") {
+    Person(publicUser, "Public web user")
+    System("externalAPI", "External API Server")
+    Boundary(cloud_gov_boundary, "Cloud.gov", "") {
+      Boundary(usagov_boundary, "USAgov org boundary", "") {
+        Boundary(asg_restricted, "Restricted egress space", "") {
+          ContainerDb(cache_storage, "Cache", "might be in-memory")
+	  Container(api_proxy, "API proxy", "real-time updates", "Accesses External API, returns result", "")
+          ContainerDb(credentials_service, "Credentials service", "Server's API creds")
+	}
+        Boundary(asg_public_egress, "Public egress space", "") {
+	  Container(egress_proxy, "Egress proxy", "", "")
+	}
+      }
+    }
+  }
+  Rel(publicUser, api_proxy, "HTTPS", "HEAD/GET/POST/(maybe more)")
+  Rel(api_proxy, egress_proxy, "HTTPS", "HEAD/GET/*")
+  Rel(api_proxy, cache_storage, "TLS", "read/write")
+  Rel(api_proxy, credentials_service, "TLS", "read")
+  Rel(egress_proxy, externalAPI, "HTTPS", "HEAD/GET/POST/(maybe more)")
+  UpdateRelStyle(publicUser, api_proxy, $offsetX="-30", $offsetY="-120")
+  UpdateRelStyle(api_proxy, egress_proxy, $offsetX="-20", $offsetY="10")
+  UpdateRelStyle(egress_proxy, externalAPI, $offsetX="220", $offsetY="120")
+  UpdateRelStyle(api_proxy, cache_storage, $offsetX="-20", $offsetY="0")
+  UpdateRelStyle(api_proxy, credentials_service, $offsetX="0", $offsetY="30")
+  UpdateElementStyle(egress_proxy, $bgColor="yellow", $fontColor="black")
+
+```

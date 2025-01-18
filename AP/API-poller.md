@@ -1,9 +1,17 @@
 _Part of USAGov [[Architecture patterns]]_
 
+We can use the API poller pattern when the data will vary over time, but will be the same for every visitor within a given timeframe.
+
+- Audience: general public
+- Purpose: Retrieve data from an API server and summarize it for use in a web page or web application
+  - Authenticate securely with the API server
+  - Limit the number of API requests we make, compared with on-demand queries
+  - Refresh data at a regular rate, independent of updates to the Public static site
+
 In the "API poller" pattern, an app gathers data from an API server on a periodic basis, and provide the resulting data (typically on a web page) via client-side javacript. This approach is suitable for data that will change over time, but that does not change based on the parameters of a request. For example, the data is:
-  - not personalized
-  - not generated in response to a query
-  - public
+  - Not personalized
+  - Not generated in response to a query
+  - Public
 
 ## Advantages
 

@@ -47,7 +47,7 @@ _Not yet implemented!_
 
 In order to use data from external web services "on the fly," we'll need a server to handle the connection to the external service.
 
-- Audience: general public
+- Audience: general public via client-side javascript
 - Purpose: Retrieve data from an API server for use in a web page or web application
   - Authenticate securely with the API server
   - Cache results as appropriate, to limit the number of API requests made
