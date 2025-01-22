@@ -2,6 +2,8 @@ _Part of USAGov [[Architecture patterns]]_
 
 In order to use data from external web services "on the fly," we'll need a server to handle the connection to the external service.
 
+_This is a proposal for a service we have not yet implemented._
+
 - Audience: general public (via client-side javascript)
   - API requests may be user-specific and on-demand
 - Purpose: Retrieve data from an API server for use in a web page or web application
@@ -54,4 +56,57 @@ C4Context
   UpdateRelStyle(api_proxy, credentials_service, $offsetX="0", $offsetY="30")
   UpdateElementStyle(egress_proxy, $bgColor="yellow", $fontColor="black")
 
+```
+
+## Example flows
+
+In these examples, the Egress proxy is not shown; it must be configured to allow access to the External APIs.
+
+### Simplest possible flow
+
+The API proxy applies credentials and passes the response back to the client:
+
+```mermaid
+
+sequenceDiagram
+  Public web user->>API proxy: Query? (POST)
+  API proxy->>External API Server: Query? (POST)
+  External API Server->>API proxy: Response (DATA)
+  API proxy->>Public web user: Response (DATA)
+```
+
+### Combining results from multiple API calls
+
+Happy-path example for Elected Officials tool using two external API services:
+
+```mermaid
+
+sequenceDiagram
+  Public web user->>API proxy: Reps for ADDRESS? (POST)
+  API proxy->>External API Server 1 (USPS): ADDRESS good? (POST)
+  External API Server 1 (USPS)->>API proxy: GOOD
+  API proxy->>External API Server 2 (Civic API): Reps for ADDRESS? (POST)
+  External API Server 2 (Civic API)->>API proxy: "DATA: Rep, rep, rep, rep ..."
+  API proxy->>Public web user: "DATA: Rep, rep, rep, rep ..."
+```
+
+The same flow, with caching added. Here, we get the same request twice in a brief period. It could be a legitimate user refreshing a page for some reason, or it could be part of a DDoS attack:
+
+```mermaid
+
+sequenceDiagram
+  Public web user->>API proxy: Reps for ADDRESS? (POST)
+  API proxy-->>Cache:hash(ADDRESS)?
+  Cache-->>API proxy: MISS
+  API proxy->>External API Server 1 (USPS): ADDRESS good? (POST)
+  External API Server 1 (USPS)->>API proxy: GOOD
+  API proxy->>External API Server 2 (Civic API): Reps for ADDRESS? (POST)
+  External API Server 2 (Civic API)->>API proxy: "DATA: Rep, rep, rep, rep ..."
+  API proxy-->>Cache: [hash(ADDRESS), "DATA: Rep, rep, rep, rep ..."]
+  API proxy->>Public web user: "DATA: Rep, rep, rep, rep ..."
+  Note over Public web user: time passes (less than n minutes)
+  Public web user->>API proxy: Reps for ADDRESS? (POST)
+  API proxy-->>Cache:hash(ADDRESS)?
+  Cache-->>API proxy: HIT: "DATA: Rep, rep, rep, rep ..."
+  API proxy->>Public web user: "DATA: Rep, rep, rep, rep ..."
 ```
