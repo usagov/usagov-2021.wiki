@@ -3,10 +3,13 @@ _Part of USAGov [[Architecture patterns]]_
 In order to use data from external web services "on the fly," we'll need a server to handle the connection to the external service.
 
 - Audience: general public (via client-side javascript)
+  - API requests may be user-specific and on-demand
 - Purpose: Retrieve data from an API server for use in a web page or web application
   - Authenticate securely with the API server
-  - Cache results as appropriate, to limit the number of API requests made
-  - API requests may be user-specific and on-demand
+  - Cache results (as appropriate for the external API)
+  - Rate-limit requests to the external API
+  - Support POST requests if the user's query should not be logged
+
 
 ## Advantages
 
@@ -17,7 +20,7 @@ In order to use data from external web services "on the fly," we'll need a serve
 
  - UX must account for possibility of the API Proxy or the external service being down (graceful degradation, distinguish "outage" from "no data")
  - More subject to overload or DDoS than a static site; consider caching responses where possible
- - Might use a separate domain from main public site so it doesn't share a WAF
+ - Might use a separate domain from main public site so it doesn't share the same WAF
 
 ```mermaid
 
