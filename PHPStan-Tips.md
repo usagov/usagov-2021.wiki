@@ -111,5 +111,21 @@ function foo(array $options): void {
 }
 ```
 
+## Submit Form arrays
+
+If you are documenting a form with a custom `submitForm()` method, PHPStan may complain about the form's shape after `parent::submitForm()`code is called. This is because Drupal core's typehint for the `$form` parameter is simply `array`. Until that is fixed, you can document that the shape could change with `@param-out`:
+
+```php
+  /**
+   * {@inheritdoc}
+   *
+   * @param array<string, mixed> $form
+   * @param-out array<mixed> $form
+   */
+  public function submitForm(array &$form, FormStateInterface $form_state): void {
+    // Your custom form submission stuff here
+    parent::submitForm($form, $form_state);
+  }
+
 
 
