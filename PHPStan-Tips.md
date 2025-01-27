@@ -111,6 +111,20 @@ function foo(array $options): void {
 }
 ```
 
+## Form Alter Hooks
+
+Drupal (still) sends `$form` as an array that could be anything. The best you can do in that case is typehint that it's an array, and add details in the docblock.
+
+```php
+/**
+ * Implements hook_form_alter.
+ *
+ * @param array<string, mixed> $form
+ **/
+
+function usa_orphaned_entities_form_alter(array &$form, FormStateInterface &$form_state, string $form_id): void {
+```
+
 ## Submit Form arrays
 
 If you are documenting a form with a custom `submitForm()` method, PHPStan may complain about the form's shape after `parent::submitForm()`code is called. This is because Drupal core's typehint for the `$form` parameter is simply `array`. Until that is fixed, you can document that the shape could change with `@param-out`:
