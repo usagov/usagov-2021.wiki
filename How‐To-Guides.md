@@ -16,6 +16,7 @@
 # CMS
 * [Set Up Local Dev](https://github.com/usagov/usagov-2021/blob/dev/README.md) (rdME)
 * [Debugging](https://docs.google.com/document/d/1sAK17RtTEOVsXWEU1FJZTlz_0DhHaOijp8HUIZkpRHw/edit) (gdoc)
+* [Config Split](https://github.com/usagov/usagov-2021/wiki/Config-Split) (rdME)
 
 # Design/Styling
 * [USWDS Tokens](https://github.com/usagov/usagov-2021/wiki/How-to-Use-USWDS-Tokens) (wiki)
