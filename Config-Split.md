@@ -3,23 +3,6 @@
 ## Overview
 Config Split is a Drupal 10 module that enhances Drupal's configuration management system by allowing administrators to define sets of configuration items that can be split from the main configuration. This functionality is particularly useful for managing different configuration sets across various environments (development, staging, production) and for separating site-specific configuration from core functionality.
 
-## Requirements
-- Drupal 10.x
-- PHP 8.1 or higher
-- Drupal Core Configuration Management
-
-## Installation
-
-### Using Composer (Recommended)
-```bash
-composer require drupal/config_split
-```
-
-### Manual Installation
-1. Download the module from drupal.org/project/config_split
-2. Extract it to your modules directory
-3. Enable the module through the Drupal administration interface or Drush
-
 ## Configuration
 
 ### Basic Setup
@@ -39,15 +22,13 @@ composer require drupal/config_split
 ## Usage
 
 ### Command Line (Drush)
+Config splits are handled through normal config import/export 
 ```bash
 # Export configuration split
-drush config-split:export
+bin/drush cex
 
 # Import configuration split
-drush config-split:import
-
-# List active splits
-drush config-split:list
+bin/drush cim
 ```
 
 ### Common Use Cases
