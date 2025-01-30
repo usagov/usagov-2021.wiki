@@ -61,33 +61,3 @@ $config['config_split.config_split.development']['status'] = TRUE;
 ```php
 $config['config_split.config_split.production']['status'] = FALSE;
 ```
-
-## Best Practices
-
-1. **Version Control**
-   - Always commit your split configuration files to version control
-   - Include split status settings in your settings.php files
-
-2. **Organization**
-   - Keep split configurations organized by environment
-   - Use meaningful names for split configurations
-   - Document the purpose of each split
-
-3. **Security**
-   - Never store sensitive information in development splits
-   - Use environment-specific splits for API keys and credentials
-
-## Troubleshooting
-
-### Common Issues
-
-1. **Split Not Working**
-   - Verify split status in settings.php
-   - Check folder permissions
-   - Clear Drupal cache
-
-2. **Configuration Conflicts**
-   - Review split weights
-   - Check for overlapping configuration items
-   - Verify greylist settings
-
