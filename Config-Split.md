@@ -6,18 +6,12 @@ Config Split is a Drupal 10 module that enhances Drupal's configuration manageme
 ## Configuration
 
 ### Basic Setup
-1. Navigate to Configuration → Development → Configuration Split Settings
-2. Click "Add Configuration Split Settings"
-3. Configure the following settings:
-   - Label: A human-readable name for the split
-   - Folder: The directory where split configuration will be stored
-   - Weight: Determines the order of processing when multiple splits exist
-   - Status: Whether the split is active
+1. Navigate to [Configuration → Development → Configuration Split Settings](http://localhost/admin/config/development/configuration/config-split)
 
 ### Advanced Settings
-- **Blacklist**: Configuration items that should be completely excluded
-- **Graylist**: Configuration items that should be conditionally split
-- **Complete Split**: Whether to completely separate the configuration
+- **Complete Split**:  Configuration listed here will be removed from the sync directory and saved in the split storage instead. Modules will be removed from core.extension when exporting (and added back when importing with the split enabled.). Config dependencies are updated and their changes are recorded in a config patch saved in in the split storage.
+- **Partial Split**: Configuration listed here will be left untouched in the main sync directory. The currently active version will be compared to the config in the sync directory and what is different is saved to the split storage as a config patch.
+Use this for configuration that is different on your site but which should also remain in the main sync directory.
 
 ## Usage
 
@@ -35,12 +29,14 @@ bin/drush cim
 
 #### Development Configuration
 ```php
-$config['config_split.config_split.development']['status'] = TRUE;
+$config['config_split.config_split.local_split']['status'] = TRUE;
+$config['config_split.config_split.cloud_split']['status'] = FALSE;
 ```
 
 #### Production Configuration
 ```php
-$config['config_split.config_split.production']['status'] = FALSE;
+$config['config_split.config_split.cloud_split']['status'] = TRUE;
+$config['config_split.config_split.local_split']['status'] = FALSE;
 ```
 
 Use drush cim and drush cex for the actions respectively.
