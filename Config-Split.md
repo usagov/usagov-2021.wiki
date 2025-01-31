@@ -35,10 +35,9 @@ $config['config_split.config_split.cloud_split']['status'] = FALSE;
 
 #### Production Configuration
 ```php
-$config['config_split.config_split.cloud_split']['status'] = TRUE;
 $config['config_split.config_split.local_split']['status'] = FALSE;
+$config['config_split.config_split.cloud_split']['status'] = TRUE;
 ```
 
-Use drush cim and drush cex for the actions respectively.
-And finally:
-After copying a remote database to local, drush csim development will import only the configuration in the development split leaving the rest of the configuration from production intact. Now your local configuration contains the production config + the split. Export the production config with drush cex to have the config in git. Continue development, drush cex, deploy code and configuration and on remote environment drush cim (this will ignore the non-active split even if config_split is enabled)
+## Important
+After copying a remote database to local, `drush cim` will import only the configuration in the development split leaving the rest of the configuration from production intact. Now your local (active) configuration contains the production config + the split. Export the production config with `drush cex` to have the config in git. Continue development, `drush cex`, deploy code and configuration and on remote environment `drush cim` (this will ignore the non-active split even if config_split is enabled)
