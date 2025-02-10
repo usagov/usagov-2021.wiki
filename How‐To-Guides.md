@@ -10,6 +10,7 @@
 * [Deploy to Stage](https://docs.google.com/document/d/1NgH8EQOZ8uKLibsrTmpFugStzQfsZnidwjwyHSGW71o/edit) (gdoc)
 * [Deploy to Prod](https://docs.google.com/document/d/13lX3Fuu7Vh2yYEdL5OO7557w2TOrxjSotn2DbePatjM/edit) (gdoc)
 * [Pre-deployment Jira ticket and announcements](https://docs.google.com/document/d/1TmiGxy-GehMOrfvLn0RMjKm22AeKjNZzgG8cocz7gyo) (gdoc)
+* [Re-deploying the most recent deployment (for rollback or Disaster Recovery)](https://github.com/usagov/usagov-2021/wiki/Re-deploying-The-Last-Deployment.md) (rdME)
 * [Jira](https://drive.google.com/file/d/18jOAEhAOqBbj_T70IgKOF2cGJO43DX1R/view?usp=sharing) (gdrive video)
 
 
@@ -25,6 +26,3 @@
 * [Sitemap](https://docs.google.com/document/d/16veJH0AmC5XplYnBmivAj4_4q5cEJzPQrcHhYGpCXMM/) (gdoc)
 * [MinIO](https://github.com/usagov/usagov-2021/blob/dev/docs/MinIO_for_Dev.md) (rdME)
 * [Pages.Cloud.Gov](https://github.com/usagov/usagov-2021/blob/dev/docs/PagesCloudGov.md) (rdME)
-
-
-
