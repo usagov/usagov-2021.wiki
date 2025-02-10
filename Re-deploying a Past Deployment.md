@@ -59,6 +59,7 @@ Using the command line is slightly more complex
 
 1. Our container image repository is intact, and accessible
 1. Our GitHub repository is intact, and accessible
+1. The reader has cloned usagov-2021 repository and checked out the prod branch
 1. Cloud.gov is accessible and our Production, Shared Egress and Tools spaces are intact
 
 #### Command Line Pros
@@ -71,4 +72,25 @@ Using the command line is slightly more complex
 
 #### Command Line Steps
 
-1. 
+1. Start in the usagov-2021 git workspace, with the prod branch checked out
+1. Run `git fetch --all --tags` and `git pull`
+1. Run `bin/deploy/git-annotation-parser.sh prod`
+
+The last command should provide 3 command line sequences, one for each app (cms,waf,www).  The output will be similar to:
+
+```
+To deploy the waf, please execute the following command:
+
+   ROUTE_SERVICE_APP_NAME=waf \
+       ROUTE_SERVICE_NAME=waf-route-prod-usagov \
+       PROTECTED_APP_NAMES=cms \
+          bin/cloudgov/deploy-waf 12831 @sha256:ba6031bb3392a5e4ecfa9e16283482de2f553ad6a6e4e8db0fc485410fee074e
+
+
+To deploy the cms, please execute the following command:
+   bin/cloudgov/deploy-cms 12831 @sha256:de1f27dc11ac54966261ec71ec34f6d63ab27b9252c2bca2eef407187d2c2104
+
+
+To deploy the static site, please execute the following command:
+   bin/cloudgov/deploy-www 12831 @sha256:a36bef0cd9f11487030ee10da4c1bd1542450c2bd7579fbf034fe486837b0d52
+```
