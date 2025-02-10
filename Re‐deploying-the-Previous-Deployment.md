@@ -21,9 +21,13 @@ Deployment with CircleCI is the standard method of deployment
 ### CircleCI Pros
 
 1. Saves logs
-1. Used most often for deployment
+1. Used most often for deployment, so will be familiar to a larger group of devs.
 
 ### CircleCI Cons
+
+1. Forces are rebuild of the images, instead of using the images we already have stored in the image repository, from the previous build 1. This has 2 potential issues:
+1. it invalidates the build number which is used to deploy the previous images, from the command line and
+1. it introduces the possibility of errors during the CircleCI build process (such as outages), rare though they are.
 
 #### CircleCI Technical Prerequisites
 
