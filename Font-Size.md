@@ -10,6 +10,8 @@ This guide mirrors our existing guide, [How to Use USWDS Design Tokens](https://
 
 `font-[family]-[size]`
 
+Set a font size in HTML by using a class that specifies the font family and size.
+
 Simple way to set a font-size without changing CSS.
 
 ```
@@ -36,6 +38,8 @@ See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/Font-Si
 
 Modify the default font sizes of base elements.
 
+Powerful option for making sweeping, site-wide font size changes.
+
 ```
 $theme-body-font-size: "md",
 $theme-h1-font-size: "xl",
@@ -57,9 +61,9 @@ These are added within _uswds-theme.scss which is processed before the design sy
 
 `u-font([family], [size])`
 
-Simple way to apply font sizes using design tokens in scss.
+Set a font size in SCSS by using a mixin that specifies the font family and size.
 
-Both mixins require specifying the font family as well as the font size token.
+Both of the mixins require specifying the font family as well as the font size token.
 
 ```
 .example1 {
