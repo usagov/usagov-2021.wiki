@@ -1,8 +1,6 @@
-Font Sizes on USA.gov should be managed using USWDS Design Tokens as much as possible.
+Font Sizes on USA.gov should be managed using USWDS Design Tokens as much as possible. Using design tokens limits our font sizes to a handful of options which helps with consistency and establishes a stronger sense of hierarchy.
 
-Here is our guide to using USWDS Design Tokens on USA.gov:
-
-https://github.com/usagov/usagov-2021/wiki/How-to-Use-USWDS-Tokens
+This guide mirrors our existing guide, [How to Use USWDS Design Tokens](https://github.com/usagov/usagov-2021/wiki/How-to-Use-USWDS-Tokens), and how it relates to setting font sizes.
 
 ## **4 Ways to Use Font Size Tokens**
 
@@ -26,7 +24,7 @@ Simple way to set a font-size without changing CSS.
 
 Why is it necessary to specify [family] even when only setting the font-size?
 
-See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/_new#font-size-normalization)
+See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/Font-Size#font-size-normalization)
 
 
 
@@ -75,7 +73,7 @@ Both mixins require specifying the font family as well as the font size token.
 
 Why is it necessary to specify [family] even when only setting the font-size?
 
-See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/_new#font-size-normalization)
+See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/Font-Size#font-size-normalization)
 
 
 ***
@@ -95,7 +93,7 @@ The token function for font-size is just called “size” (I personally believe
 
 Why is it necessary to specify [family] even when only setting the font-size?
 
-See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/_new#font-size-normalization)
+See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/Font-Size#font-size-normalization)
 
 Notice that since the function returns a value rather than a full set of CSS rules, it can only be used for the font size property even though is still requires a font family to be defined. There is a function for font-family (called “family” although I think it should be called “font-family”). I chose to use mixins rather than functions for our font sizes because replicating the u-font mixin using functions would be more repetitive.
 
