@@ -21,6 +21,7 @@
 
 # Design/Styling
 * [USWDS Tokens](https://github.com/usagov/usagov-2021/wiki/How-to-Use-USWDS-Tokens) (wiki)
+* [Font Size](https://github.com/usagov/usagov-2021/wiki/Font-Size) (wiki)
 
 # Third Party Tools
 * [Sitemap](https://docs.google.com/document/d/16veJH0AmC5XplYnBmivAj4_4q5cEJzPQrcHhYGpCXMM/) (gdoc)
