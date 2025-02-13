@@ -8,10 +8,16 @@ Config Split is a Drupal 10 module that enhances Drupal's configuration manageme
 ### Basic Setup
 1. Navigate to [Configuration → Development → Configuration Split Settings](http://localhost/admin/config/development/configuration/config-split)
 
-### Advanced Settings
-- **Complete Split**:  Configuration listed here will be removed from the sync directory and saved in the split storage instead. Modules will be removed from core.extension when exporting (and added back when importing with the split enabled.). Config dependencies are updated and their changes are recorded in a config patch saved in in the split storage.
-- **Partial Split**: Configuration listed here will be left untouched in the main sync directory. The currently active version will be compared to the config in the sync directory and what is different is saved to the split storage as a config patch.
-Use this for configuration that is different on your site but which should also remain in the main sync directory.
+### **Advanced Settings**
+- **Complete Split**:  
+  - Configuration listed here is removed from the main sync directory and stored separately in the split directory.  
+  - When exporting, modules are removed from `core.extension` (and re-added when importing with the split enabled).  
+  - Dependencies are updated, and a **config patch** is stored in the split directory.  
+
+- **Partial Split**:  
+  - Configuration remains in the main sync directory.  
+  - Differences between the **active config** and **sync directory** are stored as a **config patch** in the split directory.  
+  - Useful for settings that should be **different per environment** while still existing in the main sync.
 
 ## Usage
 
@@ -33,13 +39,13 @@ $config['config_split.config_split.local_split']['status'] = TRUE;
 $config['config_split.config_split.cloud_split']['status'] = FALSE;
 ```
 
-#### Production Configuration
+#### Cloud Configuration
 ```php
 $config['config_split.config_split.local_split']['status'] = FALSE;
 $config['config_split.config_split.cloud_split']['status'] = TRUE;
 ```
 
 ## Important Workflow
-- After copying a remote database to local, `drush cim` will import only the configuration in the local split leaving the rest of the configuration from production intact. 
+- After copying a remote database to local, `drush cim --partial` will import only the configuration in the active split while preserving production settings.
     - Now your local (active) configuration contains the production config & the local split. 
 - Export config with `drush cex` prior to pushing to repo.
