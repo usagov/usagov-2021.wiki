@@ -6,9 +6,9 @@ This guide mirrors our existing guide, [How to Use USWDS Design Tokens](https://
 
 ### **Utility Class**
 
-`font-size-[family]-[size]`
+`font-size-[family]-[size]` - Sets the font size to medium
 
-`font-[family]-[size]`
+`font-[family]-[size]` - Sets the font family to serif and font size to medium
 
 Set a font size in HTML by using a class that specifies the font family and size.
 
@@ -36,7 +36,7 @@ See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/Font-Si
 
 ### **Theme Variable**
 
-Modify the default font sizes of base elements.
+Modify the default font sizes of base elements by adding these to **_uswds-theme.scss** which is processed before the design system is compiled.
 
 Powerful option for making sweeping, site-wide font size changes.
 
@@ -49,17 +49,14 @@ $theme-h3-font-size: "md",
 
 [List of available USWDS Theme Variables](https://designsystem.digital.gov/documentation/settings/#general-settings)
 
-These are added within _uswds-theme.scss which is processed before the design system is compiled.
-
-
 ***
 
 
 ### **Utility Mixin**
 
-`u-font-size([family], [size])`
+`u-font-size([family], [size])` - Sets the font size to medium
 
-`u-font([family], [size])`
+`u-font([family], [size])` - Sets the font family to serif and font size to medium
 
 Set a font size in SCSS by using a mixin that specifies the font family and size.
 
@@ -85,7 +82,7 @@ See [Font Size Normalization](https://github.com/usagov/usagov-2021/wiki/Font-Si
 
 ### **Token Function**
 
-`size([family], [size]);`
+`size([family], [size]);` - Sets the font font size to medium
 
 The token function for font-size is just called “size” (I personally believe it should be “font-size”…)
 
