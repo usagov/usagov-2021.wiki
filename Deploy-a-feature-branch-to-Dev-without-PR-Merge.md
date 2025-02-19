@@ -4,6 +4,8 @@
 
 ## Find the build-and-deploy workflow, and add your branch name to the following sections
 
+In the following example we'd like to deploy **USAGOV-2222-my-feature-branch** to the dev CF space
+
 ```
   build-and-deploy:
     jobs:
@@ -46,7 +48,7 @@
             branches:
               only:
               - dev
-              **- USAGOV-2222-my-feature-branch**
+              - USAGOV-2222-my-feature-branch
        ...
        ...
 ```
