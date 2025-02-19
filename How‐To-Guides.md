@@ -11,7 +11,7 @@
 * [Deploy to Prod](https://docs.google.com/document/d/13lX3Fuu7Vh2yYEdL5OO7557w2TOrxjSotn2DbePatjM/edit) (gdoc)
 * [Pre-deployment Jira ticket and announcements](https://docs.google.com/document/d/1TmiGxy-GehMOrfvLn0RMjKm22AeKjNZzgG8cocz7gyo) (gdoc)
 * [Re-deploy the previous deployment - for rollback or disaster recovery purposes](https://github.com/usagov/usagov-2021/wiki/Re%E2%80%90deploying-the-Previous-Deployment) (rdME)
-* [Deploy a feature branch to the Dev Space, without a PR/Merge](https://github.com/usagov/usagov-2021/wiki/Deploy-a-feature-branch-to-Dev-without-PR-Merge) (rdME)
+* [Deploy a feature branch to the Dev Space, without a PR/Merge](https://github.com/usagov/usagov-2021/wiki/Deploy-a-feature-branch-to-the-dev-Cloud-Foundry-Space-without-PR-or-Merge) (rdME)
 * [Jira](https://drive.google.com/file/d/18jOAEhAOqBbj_T70IgKOF2cGJO43DX1R/view?usp=sharing) (gdrive video)
 
 
