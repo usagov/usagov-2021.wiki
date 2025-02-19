@@ -2,7 +2,7 @@
 
 ## Edit .circleci/config/yml in your editor
 
-## Find the build-and-deploy workflow, and add your branch name to the following sections
+### Find the build-and-deploy workflow, and add your branch name to the following sections
 
 In the following example we'd like to deploy **USAGOV-2222-my-feature-branch** to the dev CF space
 
