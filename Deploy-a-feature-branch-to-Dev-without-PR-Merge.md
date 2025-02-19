@@ -12,7 +12,7 @@ total 40
 -rw-r--r-- 1 ubuntu ubuntu 36840 Feb 19 11:37 config.yml
 ```
 
-### Find the build-and-deploy workflow, and add your branch name to the following sections
+### Find the build-and-deploy workflow, and add your branch name to the following jobs
 
 In the following example we'd like to deploy **USAGOV-2222-my-feature-branch** to the dev CF space
 
