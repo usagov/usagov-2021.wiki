@@ -1,6 +1,6 @@
 ## Still WIP (msv)
 
-## Edit the .circleci/config/yml in your editor
+## Edit .circleci/config/yml in your editor
 
 ## Find the build-and-deploy workflow
 
