@@ -36,7 +36,7 @@
             branches:
               only:
               - dev
-                - USAGOV-2222-my-feature-branch
+              - USAGOV-2222-my-feature-branch
       ...
       ...
       - deploy-to-cloudgov-dev:
@@ -46,7 +46,7 @@
             branches:
               only:
               - dev
-              - USAGOV-2222-my-feature-branch
+              **- USAGOV-2222-my-feature-branch**
        ...
        ...
 ```
