@@ -1,4 +1,3 @@
-# Deploy a feature branch to Dev without PR Merge
 
 ## Edit the .circleci/config/yml in your editor
 
