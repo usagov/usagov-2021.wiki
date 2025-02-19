@@ -66,3 +66,5 @@ In the following example we'd like to deploy **USAGOV-2222-my-feature-branch** t
 ## Commit and push this change to github
 
 ## Deployment of your branch to dev should now be available in the workflow
+
+## *Remember to remove the feature branch lines when your testing is complete - those should not be merged to dev.*
