@@ -2,9 +2,54 @@
 
 ## Edit .circleci/config/yml in your editor
 
-## Find the build-and-deploy workflow
+## Find the build-and-deploy workflow, and add your branch name to the following sections
 
-## Add your branch name to the following sections
+```
+  build-and-deploy:
+    jobs:
+      - approve-build-and-push-container:
+          type: approval
+          filters:
+            branches:
+              only:
+                - dr
+                - dev
+                - stage
+                - prod
+                - USAGOV-2222-my-feature-branch
+      - build-and-push-container:
+          requires:
+            - approve-build-and-push-container
+          filters:
+            branches:
+              only:
+                - dr
+                - dev
+                - stage
+                - prod
+                - USAGOV-2222-my-feature-branch
+      - approve-dev-deployment:
+          type: approval
+          requires:
+            - build-and-push-container
+          filters:
+            branches:
+              only:
+              - dev
+                - USAGOV-2222-my-feature-branch
+      ...
+      ...
+      - deploy-to-cloudgov-dev:
+          requires:
+            - approve-dev-deployment
+          filters:
+            branches:
+              only:
+              - dev
+              - USAGOV-2222-my-feature-branch
+       ...
+       ...
+```
 
 ## Commit and push this change to github
 
