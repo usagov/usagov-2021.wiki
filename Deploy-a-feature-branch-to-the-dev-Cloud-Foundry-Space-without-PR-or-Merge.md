@@ -1,5 +1,3 @@
-## Still WIP (msv)
-
 ### In your local git workspace for the usagov-2021 repository, edit .circleci/config/yml in your editor
 
 ```
