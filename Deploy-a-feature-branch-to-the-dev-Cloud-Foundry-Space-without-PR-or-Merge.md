@@ -12,7 +12,7 @@ total 40
 -rw-r--r-- 1 ubuntu ubuntu 36840 Feb 19 11:37 config.yml
 ```
 
-### Find the build-and-deploy workflow, and add your branch name to the following jobs
+### Find the build-and-deploy workflow in `config.yml`, and add your branch name to the following jobs
 
 In the following example we'd like to deploy **USAGOV-2222-my-feature-branch** to the dev CF space
 
@@ -65,6 +65,6 @@ In the following example we'd like to deploy **USAGOV-2222-my-feature-branch** t
 
 ## Commit and push this change to github
 
-## Deployment of your branch to dev should now be available in the workflow
+## The CircleCI workflow for Deployment of your branch to dev should now be available
 
 ## *Remember to remove the feature branch lines when your testing is complete - those should not be merged to dev.*
