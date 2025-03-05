@@ -14,6 +14,10 @@
 * [Deploy a feature branch to the Dev Space, without a PR/Merge](https://github.com/usagov/usagov-2021/wiki/Deploy-a-feature-branch-to-the-dev-Cloud-Foundry-Space-without-PR-or-Merge) (rdME)
 * [Jira](https://drive.google.com/file/d/18jOAEhAOqBbj_T70IgKOF2cGJO43DX1R/view?usp=sharing) (gdrive video)
 
+# Security Audits
+
+We do audits at regular intervals, from weekly to annually. The instructions for these are not public but if you're on the team you can get to them here: https://drive.google.com/drive/folders/1vlCoZYTuyn-sI6F6tuwDZTxOS1rUuMhE (gdrive folder)
+
 
 # CMS
 * [Set Up Local Dev](https://github.com/usagov/usagov-2021/blob/dev/README.md) (rdME)
