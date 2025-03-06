@@ -2,7 +2,7 @@
 * [Backup and Restoration Instructions](https://github.com/usagov/usagov-2021/blob/dev/bin/snapshot-backups/README-DR.md) (rdME)
 
 # Security Plans
-* [SSPP](https://docs.google.com/document/d/12Z3fUsiIqYXogbxzcXfy8UokJkP-g6Pyj8-ocwrl_Pk/edit) (gdoc)
+* [SSPP](https://docs.google.com/document/d/14o5GMOJ1IU41B72bwDT_at6fETnxVwjqkYYi0d6UURg/edit?tab=t.0) (gdoc)
 
 
 # Project Background
