@@ -6,6 +6,7 @@ By default, Drupal stores its cache in the same relational database it uses for 
 
  - Faster performance
  - Fewer database transactions to log
+ - Remove risk of filling the allocated storage of an RDS instance due to cache data
  - Decrease the amount of RDS storage we use and prevent unexpected growth of the database beyond the storage we've allocated to it
 
 ### Why change?
@@ -183,11 +184,13 @@ C4Context
         Container(cms_instance_1, "CMS-1", "drupal")
       }
     }
+    Boundary(fake_boundary, "", "") {
     Boundary(memcache_app_0, "memcache0-SPACE-usagov.apps.internal", "") {
-      Container(memcache_instance_0), "Memcache-0", "memcache")
+      ContainerDb(memcache_instance_0, "Memcache-0", "memcache")
     }
     Boundary(memcache_app_1, memcache1-SPACE-usagov.apps.internal", "") {
-      Container(memcache_instance_1), "Memcache-1", "memcache")
+      ContainerDb(memcache_instance_1, "Memcache-1", "memcache")
+    }
     }
     Boundary(brokered_services, "cloud.gov brokered services", "") {
     ContainerDb(rds_database, "RDS", "", "mySQL")
@@ -198,6 +201,11 @@ C4Context
   Rel(cms_router, cms_instance_1, "", "")
   Rel(cms_instance_0, rds_database, "Data", "read/write")
   Rel(cms_instance_1, rds_database, "Data", "read/write")
+  Rel(cms_instance_0, memcache_instance_0, "CACHE", "read/write")
+  Rel(cms_instance_1, memcache_instance_0, "CACHE", "read/write")
+  Rel(cms_instance_0, memcache_instance_1, "CACHE", "read/write")
+  Rel(cms_instance_1, memcache_instance_1, "CACHE", "read/write")
   UpdateElementStyle(cms_router, $bgColor="yellow", $fontColor="black")
+  UpdateElementStyle(fake_boundary, $borderColor="white")
   UpdateLayoutConfig($c4ShapeInRow="2")
 ```
