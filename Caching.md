@@ -184,6 +184,9 @@ C4Context
         Container(cms_instance_1, "CMS-1", "drupal")
       }
     }
+    Boundary(brokered_services, "cloud.gov brokered services", "") {
+    ContainerDb(rds_database, "RDS", "", "mySQL")
+    }
     Boundary(fake_boundary, "", "") {
     Boundary(memcache_app_0, "memcache0-SPACE-usagov.apps.internal", "") {
       ContainerDb(memcache_instance_0, "Memcache-0", "memcache")
@@ -191,9 +194,6 @@ C4Context
     Boundary(memcache_app_1, memcache1-SPACE-usagov.apps.internal", "") {
       ContainerDb(memcache_instance_1, "Memcache-1", "memcache")
     }
-    }
-    Boundary(brokered_services, "cloud.gov brokered services", "") {
-    ContainerDb(rds_database, "RDS", "", "mySQL")
     }
   }
   Rel(User, cms_router, "HTTPS", "")
