@@ -43,23 +43,19 @@ This is the configuration we launched with. We have:
 
 The single RDS instance is important here -- it's why an update made via CMS-0 shows up when the next request comes through CMS-1.
 
-
 ```mermaid
 C4Context
   title Drupal caching to RDS Database
-    Person(User, "Web requests")
-
-  Boundary(usagov_boundary, "USAgov org boundary", "") {
-    Boundary(cms_app, "cms.usa.gov", "") {
-      Container(cms_router, "router")
-      Boundary(cms_instance_boundary, "", "") {
-        Container(cms_instance_0, "CMS-0", "drupal")
-        Container(cms_instance_1, "CMS-1", "drupal")
-      }
+  Person(User, "Web requests")
+  Boundary(cms_app, "cms.usa.gov", "") {
+    Container(cms_router, "router")
+    Boundary(cms_instance_boundary, "", "") {
+      Container(cms_instance_0, "CMS-0", "drupal")
+      Container(cms_instance_1, "CMS-1", "drupal")
     }
-    Boundary(brokered_services, "cloud.gov brokered services", "") {
-    ContainerDb(rds_database, "RDS", "", "mySQL")
-    }
+  }
+  Boundary(brokered_services, "cloud.gov brokered services", "") {
+  ContainerDb(rds_database, "RDS", "", "mySQL")
   }
   Rel(User, cms_router, "HTTPS", "")
   Rel(cms_router, cms_instance_0, "", "")
@@ -81,20 +77,17 @@ This is an option we tested but did not choose to use because performance was si
 ```mermaid
 C4Context
   title Drupal caching to Elasticache-Redis service
-    Person(User, "Web requests")
-
-  Boundary(usagov_boundary, "USAgov org boundary", "") {
-    Boundary(cms_app, "cms.usa.gov", "") {
-      Container(cms_router, "router")
-      Boundary(cms_instance_boundary, "", "") {
-        Container(cms_instance_0, "CMS-0", "drupal")
-        Container(cms_instance_1, "CMS-1", "drupal")
-      }
+  Person(User, "Web requests")
+  Boundary(cms_app, "cms.usa.gov", "") {
+    Container(cms_router, "router")
+    Boundary(cms_instance_boundary, "", "") {
+      Container(cms_instance_0, "CMS-0", "drupal")
+      Container(cms_instance_1, "CMS-1", "drupal")
     }
-    Boundary(brokered_services, "cloud.gov brokered services", "") {
-    ContainerDb(rds_database, "RDS", "", "mySQL")
-    ContainerDb(redis, "ElasticacheRedis", "", "")
-    }
+  }
+  Boundary(brokered_services, "cloud.gov brokered services", "") {
+  ContainerDb(rds_database, "RDS", "", "mySQL")
+  ContainerDb(redis, "ElasticacheRedis", "", "")
   }
   Rel(User, cms_router, "HTTPS", "")
   Rel(cms_router, cms_instance_0, "", "")
@@ -107,6 +100,7 @@ C4Context
   UpdateElementStyle(redis, $bgColor="orange", $fontColor="black")
   UpdateLayoutConfig($c4ShapeInRow="2")
 ```
+
 ### The good
 
 This was pretty straightforward to set up and using the cloud.gov-brokered service takes a fair bit of work off our plates.
@@ -174,27 +168,24 @@ TODO
 ```mermaid
 C4Context
   title Drupal caching to Memcache
-    Person(User, "Web requests")
-
-  Boundary(usagov_boundary, "USAgov org boundary", "") {
-    Boundary(cms_app, "cms.usa.gov", "") {
-      Container(cms_router, "router")
-      Boundary(cms_instance_boundary, "", "") {
-        Container(cms_instance_0, "CMS-0", "drupal")
-        Container(cms_instance_1, "CMS-1", "drupal")
-      }
+  Person(User, "Web requests")
+  Boundary(cms_app, "cms.usa.gov", "") {
+    Container(cms_router, "router")
+    Boundary(cms_instance_boundary, "", "") {
+      Container(cms_instance_0, "CMS-0", "drupal")
+      Container(cms_instance_1, "CMS-1", "drupal")
     }
-    Boundary(brokered_services, "cloud.gov brokered services", "") {
-    ContainerDb(rds_database, "RDS", "", "mySQL")
-    }
-    Boundary(fake_boundary, "", "") {
+  }
+  Boundary(fake_boundary, "internal-only prod apps", "1 instance each") {
     Boundary(memcache_app_0, "memcache0-SPACE-usagov.apps.internal", "") {
       ContainerDb(memcache_instance_0, "Memcache-0", "memcache")
     }
     Boundary(memcache_app_1, memcache1-SPACE-usagov.apps.internal", "") {
       ContainerDb(memcache_instance_1, "Memcache-1", "memcache")
     }
-    }
+  }
+  Boundary(brokered_services, "cloud.gov brokered services", "") {
+  ContainerDb(rds_database, "RDS", "", "mySQL")
   }
   Rel(User, cms_router, "HTTPS", "")
   Rel(cms_router, cms_instance_0, "", "")
@@ -206,6 +197,9 @@ C4Context
   Rel(cms_instance_0, memcache_instance_1, "CACHE", "read/write")
   Rel(cms_instance_1, memcache_instance_1, "CACHE", "read/write")
   UpdateElementStyle(cms_router, $bgColor="yellow", $fontColor="black")
+  UpdateElementStyle(memcache_instance_0, $bgColor="orange", $fontColor="black")
+  UpdateElementStyle(memcache_instance_1, $bgColor="orange", $fontColor="black")
   UpdateElementStyle(fake_boundary, $borderColor="white")
   UpdateLayoutConfig($c4ShapeInRow="2")
 ```
+
