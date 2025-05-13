@@ -66,9 +66,9 @@ C4Context
   UpdateLayoutConfig($c4ShapeInRow="2")
 ```
 
-
 ## Caching to cloud.gov-brokered redis
-This is an option we tested but did not choose to use because performance was significantly worse with this setup. (This was unexpected, details are below.)
+
+*This is what we're moving to (USAGOV-2110).*
 
 * Multiple CMS instances running the same Drupal code
 * A single RDS instance storing the site's persistent data
@@ -101,19 +101,51 @@ C4Context
   UpdateLayoutConfig($c4ShapeInRow="2")
 ```
 
-### The good
-
-This was pretty straightforward to set up and using the cloud.gov-brokered service takes a fair bit of work off our plates.
-
 The Drupal contributed module, [Redis](https://www.drupal.org/project/redis), is popular and solid. The configuration updated smoothly in a single deployment (unlike the Memcache module, which requires you to enable the module before you update settings to use it).
 
 As with the original configuration, we have a single cache service -- Redis is designed to use multiple cache servers "under the hood," but it abstracts that problem away so we don't have to worry about it.
 
-### The bad
+We'll downgrade the RDS instance from an `xlarge-gp-mysql` to `small-mysql` and will use the `5node-large` redis plan (see the [Performance testing results](#performance-testing-results) below for why.)
 
-This was expected to be faster than using the MySQL database for caching, but it was actually slower! After observing several Tome runs, it became clear that we were missing out on the parallelization that we get when using the "xlarge" RDS instances:
+### The implementation
 
-Typical numbers with MySQL RDS used for cache:
+This uses:
+
+* The cloud.gov-brokered [AWS Elasticache Redis service](https://cloud.gov/docs/services/aws-elasticache/).
+* The Drupal contributed module [Redis](https://www.drupal.org/project/redis)
+* The php `predis` package. The Redis module also supports PHPRedis, but that performed badly (more below).
+* *For local dev*, a redis container is added to the docker-compose setup.
+
+The code for this setup is on the `USAGOV-2110-using-predis` branch.
+
+This was pretty straightforward to set up and using the cloud.gov-brokered service takes a fair bit of work off our plates.
+
+Software additions and configuration:
+* Via composer.json:
+  * php `predis` package
+  * Drupal Redis module `drupal/redis`
+  * Two `drupal/redis` patches:
+    * Support TLS (this simply provides a way for the `drupal/redis` configuration to indicate to `predis` that TLS is desired)
+    * Handle missing Redis `CONFIG` command gracefully (AWS disables `CONFIG`).
+* Drupal `settings.php`: recognize presence of a service tagged `cache-service` and, if present, use it as the default cache backend. (If this service is not present, it will default to the database backend.)
+  * The additional code in settings.php looks a little intimidating. Rest assured it's pretty much verbatim from the Drupal Redis module's instructions!
+* `deploy-services` script deploys an `aws-elasticache-redis` service under the name "cache-service"
+* `deploy-cms` binds the `cache-service` service, if present, to the `cms` app
+* a couple of `redis.pconnect` settings in `php.ini`
+
+Note that provisioning a new `aws-redis-elasticache` service takes a significant period of time, similar to provisioning an RDS database instance.
+
+Unlike the RDS service, the Elasticache Redis service cannot be upgraded directly (at this time). If we need to upgrade the redis version or simply choose another plan, the way to do that is to create a new `aws-elasticache-redis` service and switch to that.
+
+### Performance testing results
+
+Performance was tested by deploying to dev and gathering the times the `tome-sync.sh` script reported for the initial run of tome following deployment. Since we always clear the cache after deploying, this gives us a comparable situation across deployments *provided* that system load is similar.
+
+`tome-sync.sh` uses the `time` command, which reports both time elapsed as `real` and processing time as `user`. What we're most concerned about is the `real`, or wall-clock, time. We're typically seeing 6-8-minute times with the RDS-only setup, using the `xlarge-gp-mysql` instance size.
+
+I'm calling out the `real/user` ratio in these because it provides a hint as to whether we're bottlenecked on connections.
+
+Typical numbers with MySQL RDS, `xlarge-gp-mysql` used for cache as well as persistent data:
 |      |            | notes           |
 |------|------------|-----------------|
 | user | 14m 3.23s  | processing time |
@@ -121,85 +153,54 @@ Typical numbers with MySQL RDS used for cache:
 | real/user | 56%   |                 |
 
 
+With MySQL RDS, `xlarge-gp-mysql` for persistent data, `redis-5node` redis for cache:
+|      |            | notes           |
+|------|------------|-----------------|
+| user | 15m 8.30s  | processing time |
+| real | 10m 44.95s | wall-clock time |
+| real/user | 71%   |                 |
 
-Typical numbers with Elasticache-redis used for cache:
+
+With MySQL RDS, `small-mysql` for persistent data, `redis-5node` redis for cache:
+|      |            | notes           |
+|------|------------|-----------------|
+| user | 14m 55.19s | processing time |
+| real | 11m 43.06s | wall-clock time |
+| real/user | 79%   |                 |
+
+
+With MySQL RDS, `small-mysql` for persistent data, `redis-5node-large` redis for cache:
+|      |            | notes           |
+|------|------------|-----------------|
+| user | 15m 10.28s | processing time |
+| real | 07m 26.75s | wall-clock time |
+| real/user | 49%   |                 |
+
+#### PHPRedis was much less performant in the cloud (networked) case:
+Typical numbers with Elasticache-redis used for cache and `xlarge-gp-mysql` database, with PHPRedis were actually slower than RDS-only, which is why we won't be using PHPRedis:
 |      |            | notes           |
 |------|------------|-----------------|
 | user | 14m 21.72s | processing time |
 | real | 12m 43.89s | wall-clock time |
-| real/user | 87% |   |
+| real/user | 87%   |                 |
 
-### The implementation
 
-This uses:
 
-* The cloud.gov-brokered [AWS Elasticache Redis service](https://cloud.gov/docs/services/aws-elasticache/). I tried several of the available options and did not see a performance difference.
-* The Drupal contributed module [Redis](https://www.drupal.org/project/redis)
-* PHPRedis. The Redis module also supports predis but I did not test that.
-* *For local dev*, a redis container is added to the docker-compose setup. The redis container performed well!
+### Things to keep an eye on:
 
-The code for this setup is on the USAGOV-2110-redis-cache branch. ([Comparison of the redis branch to the dev branch](https://github.com/usagov/usagov-2021/compare/dev...USAGOV-2110-redis-cache).) While working on this, I discovered a few subtle things:
-* You need to explicitly set the following in `php.ini`:
-  ```
-  redis.pconnect.pooling_enabled=1
-  redis.pconnect.connection_limit=5
-  ```
-  These settings made a big improvement to performance, which was actually slower in wall-clock time without them. AWS's example shows a `connection_limit` of 10, and after trying larger and smaller numbers, I settled on 5 as being better.
-  See: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/BestPractices.Clients.Redis.Connections.html
-
-* I chose to have the CMS app select the cache service by tag rather than name. This would facilitate swapping services, perhaps to perform an upgrade.
-
-* The additional code in settings.php looks a little intimidating. Rest assured it's pretty much verbatim from the Redis module's instructions!
-
-> Not accounted for in the code: you need to set up an elasticache-redis service and tag it "cache-service".
-
-### Maybe don't count it out for the future!
-
-Untried and future possibilities:
-
-* Using predis instead of PHPRedis
 * Better Elasticache offerings from cloud.gov. There is a github issue "[Add new Elasticache plan for production workloads](https://github.com/cloud-gov/aws-broker/issues/387)" which notes that the current offerings don't support cluster mode.
+* The `drupal/redis` patches. Ideally they, or something equivalent, will be merged into the main line:
+  * [Support TLS for Predis](https://www.drupal.org/project/redis/issues/3004561)
+  * [Azure/AWS: Take into account CONFIG command may not work](https://www.drupal.org/project/redis/issues/3173988)
 
 
 ## Caching to memcache
 
-TODO
+Memcache is another popular caching solution. I (@akf) explored this. It doesn't currently make sense in the cloud.gov environment because they don't provide a brokered service (as with Redis, this would be an AWS Elasticache service). Nonetheless, the work-in-progress for this lives on the [USAGOV-2110-memcached](https://github.com/usagov/usagov-2021/compare/dev...USAGOV-2110-memcached) branch.
 
-```mermaid
-C4Context
-  title Drupal caching to Memcache
-  Person(User, "Web requests")
-  Boundary(cms_app, "cms.usa.gov", "") {
-    Container(cms_router, "router")
-    Boundary(cms_instance_boundary, "", "") {
-      Container(cms_instance_0, "CMS-0", "drupal")
-      Container(cms_instance_1, "CMS-1", "drupal")
-    }
-  }
-  Boundary(fake_boundary, "internal-only prod apps", "1 instance each") {
-    Boundary(memcache_app_0, "memcache0-SPACE-usagov.apps.internal", "") {
-      ContainerDb(memcache_instance_0, "Memcache-0", "memcache")
-    }
-    Boundary(memcache_app_1, memcache1-SPACE-usagov.apps.internal", "") {
-      ContainerDb(memcache_instance_1, "Memcache-1", "memcache")
-    }
-  }
-  Boundary(brokered_services, "cloud.gov brokered services", "") {
-  ContainerDb(rds_database, "RDS", "", "mySQL")
-  }
-  Rel(User, cms_router, "HTTPS", "")
-  Rel(cms_router, cms_instance_0, "", "")
-  Rel(cms_router, cms_instance_1, "", "")
-  Rel(cms_instance_0, rds_database, "Data", "read/write")
-  Rel(cms_instance_1, rds_database, "Data", "read/write")
-  Rel(cms_instance_0, memcache_instance_0, "CACHE", "read/write")
-  Rel(cms_instance_1, memcache_instance_0, "CACHE", "read/write")
-  Rel(cms_instance_0, memcache_instance_1, "CACHE", "read/write")
-  Rel(cms_instance_1, memcache_instance_1, "CACHE", "read/write")
-  UpdateElementStyle(cms_router, $bgColor="yellow", $fontColor="black")
-  UpdateElementStyle(memcache_instance_0, $bgColor="orange", $fontColor="black")
-  UpdateElementStyle(memcache_instance_1, $bgColor="orange", $fontColor="black")
-  UpdateElementStyle(fake_boundary, $borderColor="white")
-  UpdateLayoutConfig($c4ShapeInRow="2")
-```
+Disadvantages:
+* No current cloud.gov support
+* Local memcached (that is, memcached running on the same instance as Drupal) is not an option when multiple instances are deployed.
+* `drupal/memcached` module must be enabled on a site *before* it can be specified as a cache backend in settings.php. This is just awkward.
 
+It probably doesn't make sense to belabor this approach -- we're much better off using an Elasticache solution than cobbling together our own caching services. It's easy enough to launch memcached running on a singleton instance, but much more complicated to handle availability without introducing an opportunity to serve should-have-been-invalidated cache data.
