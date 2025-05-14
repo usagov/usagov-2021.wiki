@@ -105,7 +105,7 @@ The Drupal contributed module, [Redis](https://www.drupal.org/project/redis), is
 
 As with the original configuration, we have a single cache service -- Redis is designed to use multiple cache servers "under the hood," but it abstracts that problem away so we don't have to worry about it.
 
-We'll downgrade the RDS instance from an `xlarge-gp-mysql` to `small-mysql` and will use the `5node-large` redis plan (see the [Performance testing results](#performance-testing-results) below for why.)
+We'll downgrade the RDS instance from an `xlarge-gp-mysql` to `small-mysql` and will use the `3node-large` redis plan. The `large` plans seem to get us more connections (and thus some parallel processing); while the performance difference between the 3node-large and 5node-large plans is small enough that it might not be real. (See the [Performance testing results](#performance-testing-results) below.)
 
 ### The implementation
 
@@ -175,6 +175,21 @@ With MySQL RDS, `small-mysql` for persistent data, `redis-5node-large` redis for
 | user | 15m 10.28s | processing time |
 | real | 07m 26.75s | wall-clock time |
 | real/user | 49%   |                 |
+
+With MySQL RDS, `small-mysql` for persistent data, `redis-3node-large` redis for cache:
+|      |            | notes           |
+|------|------------|-----------------|
+| user | 14m 22.41s | processing time |
+| real | 08m 42.41s | wall-clock time |
+| real/user | 61%   |                 |
+
+Another run with MySQL RDS, `small-mysql` for persistent data, `redis-3node-large` redis for cache::
+|      |            | notes           |
+|------|------------|-----------------|
+| user | 15m 34.87s | processing time |
+| real | 07m 57.95s | wall-clock time |
+| real/user | 51%   |                 |
+
 
 #### PHPRedis was much less performant in the cloud (networked) case:
 Typical numbers with Elasticache-redis used for cache and `xlarge-gp-mysql` database, with PHPRedis were actually slower than RDS-only, which is why we won't be using PHPRedis:
