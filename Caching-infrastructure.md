@@ -199,6 +199,13 @@ Typical numbers with Elasticache-redis used for cache and `xlarge-gp-mysql` data
 | real | 12m 43.89s | wall-clock time |
 | real/user | 87%   |                 |
 
+And a single test using the `small-mysql` RDS instance and `redis-3node-large` cluster with PHPRedis:
+|      |            | notes           |
+|------|------------|-----------------|
+| user | 14m 02.64s | processing time |
+| real | 10m 02.29s | wall-clock time |
+| real/user | 71%   |                 |
+
 
 
 ### Things to keep an eye on:
