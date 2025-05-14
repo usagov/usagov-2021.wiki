@@ -16,7 +16,11 @@ These descriptions cover some of the techniques we're using to provide web servi
 - Purpose: maintain content for Public static web site
 - [[Drupal CMS]] diagram
 
+## Caching infrastructure for the CMS
 
+*In process*
+
+[[Caching infrastructure]] discussion and diagrams
 
 ## WAF
 
