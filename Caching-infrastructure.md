@@ -211,9 +211,11 @@ And a single test using the `small-mysql` RDS instance and `redis-3node-large` c
 ### Things to keep an eye on:
 
 * Better Elasticache offerings from cloud.gov. There is a github issue "[Add new Elasticache plan for production workloads](https://github.com/cloud-gov/aws-broker/issues/387)" which notes that the current offerings don't support cluster mode.
+  * [Drupal/Redis work in progress to support cluster mode](https://www.drupal.org/project/redis/issues/2900947).  
 * The `drupal/redis` patches. Ideally they, or something equivalent, will be merged into the main line:
   * [Support TLS for Predis](https://www.drupal.org/project/redis/issues/3004561)
   * [Azure/AWS: Take into account CONFIG command may not work](https://www.drupal.org/project/redis/issues/3173988)
+* Everything out there says PHP Redis is faster than predis, but the tests above show the opposite. It's probably worth re-evaluating the two PHP options whenever making significant changes. 
 
 
 ## Caching to memcache
