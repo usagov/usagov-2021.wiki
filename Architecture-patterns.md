@@ -47,8 +47,6 @@ _To come_
 
 ## API proxy
 
-_Not yet implemented!_
-
 In order to use data from external web services "on the fly," we'll need a server to handle the connection to the external service.
 
 - Audience: general public via client-side javascript
