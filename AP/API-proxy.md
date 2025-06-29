@@ -1,8 +1,8 @@
 _Part of USAGov [[Architecture patterns]]_
 
-In order to use data from external web services "on the fly," we'll need a server to handle the connection to the external service.
+In order to use data from external web services "on the fly," we need a server to handle the connection to the external service.
 
-_This is a proposal for a service we have not yet implemented._
+Current status: we have implemented "version 1" of this but have not used it under load. (Our initial production use case is paused.) 
 
 - Audience: general public (via client-side javascript)
   - API requests may be user-specific and on-demand
