@@ -26,4 +26,6 @@ Then when SSHed into the CMS environment
     drush state:set usagov_affiliate "your_value_here"
     drush cr
 
+And after this is done, you must **run the static site generator** in order to have this change seen on the front end.
+
 ## Where is this implemented in the source-code?
