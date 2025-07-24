@@ -29,3 +29,6 @@ Then when SSHed into the CMS environment
 And after this is done, you must **run the static site generator** in order to have this change seen on the front end.
 
 ## Where is this implemented in the source-code?
+
+You can see the templates and the code that handles the value change in the diff seen here: https://github.com/usagov/usagov-2021/pull/2361/files
+
