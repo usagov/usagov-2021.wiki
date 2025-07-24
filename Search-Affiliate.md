@@ -11,5 +11,19 @@ The search affiliate is an id/string that is sent with the form submission to se
 This is as simple as running a `drush` command. To set the value to `your_value_here`, you can run this command in your terminal:
 
     bin/drush state:set usagov_affiliate "your_value_here"
+    bin/drush cr
+
+### To change it on our environments
+
+You can run the same Drush command but will need to SSH into the CMS first, and then run the static site generator
+
+    cf login --sso 
+    cf ssh cms
+
+Then when SSHed into the CMS environment
+
+    source /etc/profile
+    bin/drush state:set usagov_affiliate "your_value_here"
+    bin/drush cr
 
 ## Where is this implemented in the source-code?
