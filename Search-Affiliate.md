@@ -10,8 +10,6 @@ The search affiliate is an id/string that is sent with the form submission to se
 
 This is as simple as running a `drush` command. To set the value to `your_value_here`, you can run this command in your terminal:
 
-*** 
-bin/drush state:set usagov_affiliate "your_value_here"
-***
+    bin/drush state:set usagov_affiliate "your_value_here"
 
 ## Where is this implemented in the source-code?
