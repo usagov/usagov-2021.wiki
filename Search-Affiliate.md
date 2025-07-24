@@ -23,7 +23,7 @@ You can run the same Drush command but will need to SSH into the CMS first, and 
 Then when SSHed into the CMS environment
 
     source /etc/profile
-    bin/drush state:set usagov_affiliate "your_value_here"
-    bin/drush cr
+    drush state:set usagov_affiliate "your_value_here"
+    drush cr
 
 ## Where is this implemented in the source-code?
