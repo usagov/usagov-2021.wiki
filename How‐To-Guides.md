@@ -37,5 +37,8 @@ We do audits at regular intervals, from weekly to annually. The instructions for
 * [MinIO](https://github.com/usagov/usagov-2021/blob/dev/docs/MinIO_for_Dev.md) (rdME)
 * [Pages.Cloud.Gov](https://github.com/usagov/usagov-2021/blob/dev/docs/PagesCloudGov.md) (rdME)
 
+# NPM hints
+* [How to check the ages of NPM packages in a project](How-to-check-the-ages-of-NPM-packages-in-a-project)
+
 
 
