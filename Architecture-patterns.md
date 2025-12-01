@@ -18,8 +18,6 @@ These descriptions cover some of the techniques we're using to provide web servi
 
 ## Caching infrastructure for the CMS
 
-*In process*
-
 [[Caching infrastructure]] discussion and diagrams
 
 ## WAF
