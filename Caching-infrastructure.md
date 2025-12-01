@@ -9,7 +9,6 @@ By default, Drupal stores its cache in the same relational database it uses for 
  - Remove risk of filling the allocated storage of an RDS instance due to cache data
  - Decrease the amount of RDS storage we use and prevent unexpected growth of the database beyond the storage we've allocated to it
 
-
 ### Why change?
 
 The database can become a bottleneck for a high-volume Drupal site. Our CMS is not a high-volume Drupal site, but we do peform "heavy" cache activity during static site generation. This means we have spurts of activity that are very consistent. We need static site generation to complete in a reasonable period of time (under 10 minutes, which at last we have achieved),
@@ -61,7 +60,7 @@ C4Context
   Rel(User, cms_router, "HTTPS", "")
   Rel(cms_router, cms_instance_0, "", "")
   Rel(cms_router, cms_instance_1, "", "")
-  Rel(c, see below)ms_instance_0, rds_database, "Data / CACHE", "read/write")
+  Rel(cms_instance_0, rds_database, "Data / CACHE", "read/write")
   Rel(cms_instance_1, rds_database, "Data / CACHE", "read/write")
   UpdateElementStyle(cms_router, $bgColor="yellow", $fontColor="black")
   UpdateLayoutConfig($c4ShapeInRow="2")
@@ -69,7 +68,7 @@ C4Context
 
 ## Caching to cloud.gov-brokered redis (USAGov does this)
 
-* Implemented in USAGOV-2110.*
+*Implemented in USAGOV-2110.*
 
 * Multiple CMS instances running the same Drupal code
 * A single RDS instance storing the site's persistent data
@@ -105,7 +104,7 @@ C4Context
 The Drupal contributed module, [Redis](https://www.drupal.org/project/redis), is popular and solid. The configuration updated smoothly in a single deployment (unlike the Memcache module, which requires you to enable the module before you update settings to use it).
 
 As with the original configuration, we have a single cache service -- Redis is designed to use multiple cache servers "under the hood," but it abstracts that problem away so we don't have to worry about it.
-, see below)
+
 We'll downgrade the RDS instance from an `xlarge-gp-mysql` to `small-mysql` and will use the `3node-large` redis plan. The `large` plans seem to get us more connections (and thus some parallel processing); while the performance difference between the 3node-large and 5node-large plans is small enough that it might not be real. (See the [Performance testing results](#performance-testing-results) below.)
 
 ### The implementation
@@ -212,14 +211,14 @@ And a single test using the `small-mysql` RDS instance and `redis-3node-large` c
 ### Things to keep an eye on:
 
 * Better Elasticache offerings from cloud.gov. There is a github issue "[Add new Elasticache plan for production workloads](https://github.com/cloud-gov/aws-broker/issues/387)" which notes that the current offerings don't support cluster mode.
-  * [Drupal/Redis work in progress to support cluster mode](https://www.drupal.org/project/redis/issues/2900947).  
+  * [Drupal/Redis work in progress to support cluster mode](https://www.drupal.org/project/redis/issues/2900947).
 * The `drupal/redis` patches. Ideally they, or something equivalent, will be merged into the main line:
   * [Support TLS for Predis](https://www.drupal.org/project/redis/issues/3004561)
   * [Azure/AWS: Take into account CONFIG command may not work](https://www.drupal.org/project/redis/issues/3173988)
-* Everything out there says PHP Redis is faster than predis, but the tests above show the opposite. It's probably worth re-evaluating the two PHP options whenever making significant changes. 
+* Everything out there says PHP Redis is faster than predis, but the tests above show the opposite. It's probably worth re-evaluating the two PHP options whenever making significant changes.
 
 
-## Caching to memcache (decided against this) 
+## Caching to memcache (decided against this)
 
 Memcache is another popular caching solution. I (@akf) explored this. It doesn't currently make sense in the cloud.gov environment because they don't provide a brokered service (as with Redis, this would be an AWS Elasticache service). Nonetheless, the work-in-progress for this lives on the [USAGOV-2110-memcached](https://github.com/usagov/usagov-2021/compare/dev...USAGOV-2110-memcached) branch.
 
