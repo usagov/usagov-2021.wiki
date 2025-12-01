@@ -10,7 +10,7 @@ By default, Drupal stores its cache in the same relational database it uses for 
  - Decrease the amount of RDS storage we use and prevent unexpected growth of the database beyond the storage we've allocated to it
 
 
-### Why c, see below)hange?
+### Why change?
 
 The database can become a bottleneck for a high-volume Drupal site. Our CMS is not a high-volume Drupal site, but we do peform "heavy" cache activity during static site generation. This means we have spurts of activity that are very consistent. We need static site generation to complete in a reasonable period of time (under 10 minutes, which at last we have achieved),
 
