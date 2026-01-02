@@ -1,5 +1,3 @@
-# How to Edit Site Banners
-
 This guide provides step-by-step instructions for content administrators to add, edit, and remove site-wide alert banners using the Config Pages system.
 
 ## What are Site Banners?
