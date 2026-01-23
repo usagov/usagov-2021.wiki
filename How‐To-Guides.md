@@ -3,7 +3,7 @@
 * [Web Developers Accessibility Do's and Don'ts](https://github.com/usagov/usagov-2021/wiki/Web-Developers-Accessibility-Do's-and-Don'ts) (wiki)
 
 # Application Components
-* [Add/Edit a Site Banner](https://github.com/usagov/usagov-2021/blob/8b7f2df8fbac0aa788857eb2c73261c7c1dc894e/docs/EmergencyBanner.md) (rdME)
+* [Add/Edit a Site Banner](https://github.com/usagov/usagov-2021/blob/dev/docs/EmergencyBanner.md) (rdME)
 * [Change the SearchGov affiliate code](https://github.com/usagov/usagov-2021/wiki/How-to-change-the-search-affiliate-codes)
 
 # Deployment and ticket management
