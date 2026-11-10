@@ -38,7 +38,6 @@ This hot-patch implements the 2026-11-10  directive to redirect all Spanish-lang
 - Homepage test 4 and content page test 31 now assert that the language toggle is absent.
 - New `es_redirects.cy.js` checks that sample `/es` URLs return a 302 to the right English page, and that English pages have no hreflang or toggle. The redirect checks are skipped when the base URL is the CMS.
 - Fixed the English path check in `wizards.cy.js`.
-- The full suite passes against beta-dr, 75/75, both locally and in the DR A11Y Regression Tests GitHub action.
 
 
 
